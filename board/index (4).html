@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新竹初日內部電子佈告欄</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect x=%222%22 y=%225%22 width=%2236%22 height=%2227%22 rx=%223%22 fill=%22%23B8692A%22/%3E%3Crect x=%225%22 y=%228%22 width=%2230%22 height=%2221%22 rx=%221.5%22 fill=%22%23F3C892%22/%3E%3Crect x=%228%22 y=%2211%22 width=%2211%22 height=%229%22 rx=%221%22 fill=%22%23fff%22 transform=%22rotate%28-4 13 15%29%22/%3E%3Crect x=%2221%22 y=%2212%22 width=%2211%22 height=%2213%22 rx=%221%22 fill=%22%23FFF6D6%22 transform=%22rotate%283 26 18%29%22/%3E%3Cline x1=%2210%22 y1=%2215%22 x2=%2217%22 y2=%2214.5%22 stroke=%22%23E7D6C4%22 stroke-width=%221.2%22/%3E%3Cline x1=%2210%22 y1=%2217.5%22 x2=%2216%22 y2=%2217%22 stroke=%22%23E7D6C4%22 stroke-width=%221.2%22/%3E%3Cline x1=%2223%22 y1=%2217%22 x2=%2230%22 y2=%2217.5%22 stroke=%22%23E7D6C4%22 stroke-width=%221.2%22/%3E%3Cline x1=%2223%22 y1=%2220%22 x2=%2229%22 y2=%2220.4%22 stroke=%22%23E7D6C4%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2213.5%22 cy=%2211.5%22 r=%221.8%22 fill=%22%23F07C1E%22/%3E%3Ccircle cx=%2226.5%22 cy=%2212.5%22 r=%221.8%22 fill=%22%23D64545%22/%3E%3Crect x=%229%22 y=%2232%22 width=%223%22 height=%225%22 fill=%22%238E4F1D%22/%3E%3Crect x=%2228%22 y=%2232%22 width=%223%22 height=%225%22 fill=%22%238E4F1D%22/%3E%3C/svg%3E">
+<style>
+:root{
+  --orange:#F07C1E; --orange-d:#D2650C; --orange-l:#FFF3E8; --orange-m:#FCD9B8;
+  --ink:#2B2622; --ink2:#6B625B; --line:#ECE5DE; --bg:#FAF7F4; --card:#fff;
+  --red:#D64545; --red-l:#FDECEC; --green:#2F9E5B; --green-l:#E8F6EE; --blue:#3A6FD8; --blue-l:#EAF0FC;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* ---------- 登入 ---------- */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#FFF3E8 0%,#FAF7F4 60%)}
+.login-card{background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(240,124,30,.12);padding:36px 32px;width:100%;max-width:380px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand-ico{width:36px;height:36px;flex:none}
+.brand h1{font-size:20px;margin:0}
+.login-card p.sub{color:var(--ink2);margin:0 0 24px;font-size:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-l)}
+.btn{border:none;border-radius:10px;padding:10px 16px;background:var(--orange);color:#fff;font-weight:600}
+.btn:hover{background:var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--orange);color:var(--orange-d)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #F3C6C6}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.err{color:var(--red);font-size:13px;min-height:20px;margin-top:8px}
+.demo-tip{margin-top:18px;padding:10px 12px;background:var(--orange-l);border-radius:10px;font-size:13px;color:var(--orange-d)}
+
+/* ---------- 版面 ---------- */
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+header .brand h1{font-size:17px}
+.menu-btn{display:none;background:none;border:none;font-size:22px;padding:2px 6px}
+.search{flex:1;max-width:460px;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:999px;background:var(--bg);outline:none}
+.search input:focus{border-color:var(--orange);background:#fff}
+.search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-52%);color:var(--ink2);font-size:17px}
+.spacer{flex:1}
+.user-chip{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border-radius:999px;border:1px solid var(--line);background:#fff;position:relative}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.user-chip .meta{font-size:13px;line-height:1.25}
+.user-chip .meta small{color:var(--ink2)}
+.dropdown{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08);min-width:160px;z-index:30;overflow:hidden}
+.dropdown button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 14px}
+.dropdown button:hover{background:var(--orange-l)}
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;padding:6px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo-bar select{padding:2px 6px;border-radius:6px;border:none;color:#2B2622;background:#fff}
+
+.body{flex:1;display:flex;min-height:0}
+nav{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:14px 10px 30px}
+nav .nav-item{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;text-align:left;padding:8px 12px;border-radius:9px;color:var(--ink);font-size:14px}
+nav .nav-item:hover{background:var(--bg)}
+nav .nav-item.active{background:var(--orange-l);color:var(--orange-d);font-weight:600}
+nav .group{margin-top:14px}
+nav .group-title{font-size:12px;color:var(--ink2);letter-spacing:.08em;padding:4px 12px;font-weight:600}
+nav .sub{padding-left:22px}
+.count{background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:19px;height:19px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+nav .admin-links{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+nav .group-btn{display:flex;align-items:center;gap:6px;width:100%;background:none;border:none;text-align:left;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.04em}
+nav .group-btn:hover{background:var(--bg);color:var(--ink)}
+nav .group-btn .caret{display:inline-block;width:12px;font-size:10px;transition:transform .15s}
+nav .group-btn.closed .caret{transform:rotate(-90deg)}
+nav .group-btn .gname{flex:1}
+
+/* 分類管理 */
+.cat-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.cat-row:last-child{border-bottom:none}
+.cat-row input[type=text]{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.cat-row input[type=text]:focus{border-color:var(--orange);outline:none}
+.cat-row select{padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.cat-row .n{font-size:12px;color:var(--ink2);min-width:56px}
+.icon-btn{background:#fff;border:1px solid var(--line);border-radius:8px;width:32px;height:32px;padding:0;color:var(--ink2)}
+.icon-btn:hover:not(:disabled){border-color:var(--orange);color:var(--orange-d)}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.group-head{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.group-head input{flex:1;min-width:160px;font-size:16px;font-weight:700;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.add-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.add-row input,.add-row select{padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.add-row input{flex:1;min-width:160px}
+
+/* 改進建議 */
+.fb{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.fb .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:12.5px;color:var(--ink2)}
+.fb .content{white-space:pre-wrap;word-break:break-word}
+.fb .reply{margin-top:10px;background:var(--orange-l);border-radius:9px;padding:9px 12px;font-size:14px;white-space:pre-wrap}
+.fb .reply b{color:var(--orange-d);font-size:12.5px;display:block}
+.fb .admin-tools{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.fb .admin-tools textarea{flex:1;min-width:200px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.fb .admin-tools select{padding:7px 8px;border:1px solid var(--line);border-radius:8px}
+.tag.st-new{background:var(--red-l);color:var(--red)}
+.tag.rev{background:#FFF4D6;color:#A86A00}
+.pill.warn{background:#FFF4D6;color:#A86A00;font-weight:700}
+.page-head .spacer{flex:1}
+table.rtable{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.rtable th,table.rtable td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.rtable th{background:var(--bg);color:var(--ink2);font-size:12.5px;white-space:nowrap}
+table.rtable td small{color:var(--ink2)}
+table.rtable tr.warn-row td{background:#FFF8E6}
+.bulk-list{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.bulk-item{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.bulk-item:last-child{border-bottom:none}
+.bulk-item span:first-child{flex:1}
+.statement{background:var(--red-l);color:#7A2020;border-radius:10px;padding:12px 14px;font-size:14.5px}
+.statement p{margin:6px 0 0}
+.agree{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px;cursor:pointer}
+.agree input{width:20px;height:20px;accent-color:var(--orange)}
+details.ver{border-top:1px dashed var(--line);padding:6px 0;font-size:13.5px}
+details.ver summary{cursor:pointer}
+details.ver summary small{color:var(--ink2);margin-left:4px}
+.ver-body{background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:6px}
+.major-box{background:#FFF8E6;border-radius:10px;padding:10px 12px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-size:22px;color:var(--orange-d)}
+.stat span{font-size:12.5px;color:var(--ink2)}
+.stat.warn{border-color:#F0C36A;background:#FFF8E6}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col .card-box{margin-bottom:16px}
+ul.plist{margin:0;padding-left:18px;font-size:14px}
+ul.plist li{cursor:pointer;padding:2px 0}
+ul.plist li:hover{color:var(--orange-d)}
+.bulk-rec{border-top:1px dashed var(--line);padding:10px 0;font-size:14px}
+.bulk-rec:first-of-type{border-top:none;padding-top:0}
+.bulk-rec .skip{color:var(--red);margin-top:4px}
+@media (max-width: 860px){ .two-col{grid-template-columns:1fr} }
+.tag.st-doing{background:var(--blue-l);color:var(--blue)}
+.tag.st-done{background:var(--green-l);color:var(--green)}
+
+main{flex:1;overflow-y:auto;padding:22px 28px 60px}
+.page-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.page-head h2{margin:0;font-size:22px}
+.page-head .crumb{color:var(--ink2);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink2)}
+.chip.on{border-color:var(--orange);background:var(--orange-l);color:var(--orange-d);font-weight:600}
+
+.alert{display:flex;align-items:center;gap:10px;background:var(--red-l);color:#9B2C2C;border-radius:var(--r);padding:11px 14px;margin-bottom:16px;font-size:14px}
+.alert button{margin-left:auto}
+
+.list{display:flex;flex-direction:column;gap:10px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s}
+.post:hover{border-color:var(--orange-m);box-shadow:0 4px 14px rgba(240,124,30,.08)}
+.post.unread::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--orange)}
+.post.expired{opacity:.55}
+.post .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.post h3{margin:0;font-size:16px;font-weight:600}
+.post.unread h3{font-weight:700}
+.post .excerpt{color:var(--ink2);font-size:13.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .foot{display:flex;gap:12px;color:var(--ink2);font-size:12.5px;margin-top:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tag.cat{background:var(--bg);color:var(--ink2)}
+.tag.pin{background:var(--orange);color:#fff}
+.tag.imp{background:var(--red-l);color:var(--red)}
+.tag.ack{background:var(--blue-l);color:var(--blue)}
+.tag.done{background:var(--green-l);color:var(--green)}
+.tag.exp{background:#EEE;color:#777}
+.tag.role{background:#F4EEF9;color:#7A4DB0}
+.empty{text-align:center;color:var(--ink2);padding:60px 20px;background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+
+/* PDF 查詢 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.file-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.file-card:hover{border-color:var(--orange)}
+.file-ico{width:40px;height:48px;border-radius:6px;background:var(--orange-l);color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none}
+.file-card b{display:block;font-size:14px;line-height:1.35}
+.file-card small{color:var(--ink2);font-size:12px;word-break:break-all}
+
+/* 彈窗 */
+.overlay{position:fixed;inset:0;background:rgba(43,38,34,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow-y:auto}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:760px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-head{padding:18px 22px 10px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:6px 0 4px;font-size:20px}
+.modal-head .meta{color:var(--ink2);font-size:13px}
+.modal-body{padding:18px 22px}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.close-x{float:right;background:none;border:none;font-size:22px;color:var(--ink2);line-height:1}
+
+/* 內文排版 */
+.md{font-size:15px}
+.md h1,.md h2,.md h3{margin:16px 0 8px;line-height:1.35}
+.md h1{font-size:19px}.md h2{font-size:17px;border-left:4px solid var(--orange);padding-left:8px}.md h3{font-size:15.5px}
+.md p{margin:0 0 10px}
+.md ul,.md ol{margin:0 0 10px;padding-left:22px}
+.md mark{background:var(--orange-m);padding:0 3px;border-radius:3px}
+.md table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:14px}
+.md th,.md td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.md th{background:var(--orange-l);color:var(--orange-d)}
+.md tr:nth-child(even) td{background:#FCFAF8}
+.md a{color:var(--orange-d)}
+.table-wrap{overflow-x:auto}
+
+.attachments{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.att{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.att .name{flex:1;font-size:14px;word-break:break-all}
+.att-img{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:6px;display:block}
+
+.readers{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px}
+.readers h4{margin:0 0 8px;font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;margin:0 4px 6px 0;font-size:12.5px}
+.pill.ok{background:var(--green-l);color:var(--green)}
+.pill.read{background:var(--blue-l);color:var(--blue)}
+.pill.no{background:#F1EEEB;color:var(--ink2)}
+
+/* 編輯表單 */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+.checks{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px}
+.checks label{display:flex;align-items:center;gap:5px;color:var(--ink)}
+.checks input{accent-color:var(--orange);width:16px;height:16px}
+.tabs{display:flex;gap:4px;margin-bottom:6px}
+.tabs button{background:none;border:none;padding:4px 10px;border-radius:7px;font-size:13px;color:var(--ink2)}
+.tabs button.on{background:var(--orange-l);color:var(--orange-d);font-weight:600}
+.tabs .tools{margin-left:auto;display:flex;gap:4px}
+textarea.body-input{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;resize:vertical}
+.preview{border:1px solid var(--line);border-radius:10px;padding:12px;min-height:220px;background:#FCFAF8}
+.hint{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.hint.warn{color:var(--orange-d)}
+.file-row{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:5px 0}
+.file-row span{flex:1;word-break:break-all}
+
+/* 人員管理 */
+table.staff{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);font-size:14px}
+table.staff th,table.staff td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.staff th{background:var(--orange-l);color:var(--orange-d);font-size:13px}
+table.staff select{padding:4px 6px;border:1px solid var(--line);border-radius:7px}
+.card-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.card-box h3{margin:0 0 12px;font-size:16px}
+.inline-form{display:grid;grid-template-columns:1.8fr 1.1fr 1fr 1fr 1.4fr auto;gap:8px;align-items:end}
+.pw-wrap{display:flex;gap:4px}
+.pw-wrap .btn{white-space:nowrap;flex:none}
+.pw-wrap input{min-width:0}
+.cred{background:var(--orange-l);border-radius:10px;padding:14px 16px;font-size:16px;line-height:2}
+.cred code{font-size:17px;font-weight:700;background:#fff;padding:2px 8px;border-radius:6px;user-select:all}
+.inline-form .field{margin:0}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.new{background:var(--orange);cursor:pointer}
+
+@media (max-width: 860px){
+  .menu-btn{display:block}
+  header{padding:10px 12px;gap:8px;flex-wrap:wrap}
+  header .brand h1{font-size:15px}
+  .search{order:5;flex-basis:100%;max-width:none}
+  .user-chip .meta{display:none}
+  nav{position:fixed;top:0;bottom:0;left:0;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 20px rgba(0,0,0,.1);padding-top:20px}
+  nav.open{transform:none}
+  main{padding:16px 14px 60px}
+  .form-grid{grid-template-columns:1fr}
+  .inline-form{grid-template-columns:1fr 1fr}
+  .overlay{padding:12px 8px}
+  .hide-m{display:none}
+}
+@media print{ header,nav,.demo-bar,.modal-foot,.filters{display:none!important} main{overflow:visible} }
+</style>
+</head>
+<body>
+
+<!-- ================= 登入畫面 ================= -->
+<section id="login" class="hidden">
+  <form class="login-card" id="loginForm">
+    <div class="brand"><svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="27" rx="3" fill="#B8692A"/><rect x="5" y="8" width="30" height="21" rx="1.5" fill="#F3C892"/><rect x="8" y="11" width="11" height="9" rx="1" fill="#fff" transform="rotate(-4 13 15)"/><rect x="21" y="12" width="11" height="13" rx="1" fill="#FFF6D6" transform="rotate(3 26 18)"/><line x1="10" y1="15" x2="17" y2="14.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="10" y1="17.5" x2="16" y2="17" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="17" x2="30" y2="17.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="20" x2="29" y2="20.4" stroke="#E7D6C4" stroke-width="1.2"/><circle cx="13.5" cy="11.5" r="1.8" fill="#F07C1E"/><circle cx="26.5" cy="12.5" r="1.8" fill="#D64545"/><rect x="9" y="32" width="3" height="5" fill="#8E4F1D"/><rect x="28" y="32" width="3" height="5" fill="#8E4F1D"/></svg><h1>新竹初日內部電子佈告欄</h1></div>
+    <p class="sub">請使用診所帳號登入（與看板系統相同）</p>
+    <div class="field" id="emailField"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+    <div class="field" id="pwField"><label>密碼</label><input id="loginPw" type="password" autocomplete="current-password" required></div>
+    <div class="field hidden" id="demoUserField"><label>示範模式：選擇要模擬的同仁</label><select id="demoUser"></select></div>
+    <button class="btn block" id="loginBtn" type="submit">登入</button>
+    <div class="err" id="loginErr"></div>
+    <div class="demo-tip hidden" id="demoTip">目前是<b>示範模式</b>（尚未填入 Supabase 金鑰），資料只存在這個分頁，重新整理就會還原。</div>
+  </form>
+</section>
+
+<!-- ================= 主畫面 ================= -->
+<section id="app" class="hidden">
+  <div class="demo-bar hidden" id="demoBar">示範模式・資料不會保存　|　切換身分：<select id="demoSwitch"></select></div>
+  <header>
+    <button class="menu-btn" id="menuBtn" aria-label="選單">☰</button>
+    <div class="brand"><svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="27" rx="3" fill="#B8692A"/><rect x="5" y="8" width="30" height="21" rx="1.5" fill="#F3C892"/><rect x="8" y="11" width="11" height="9" rx="1" fill="#fff" transform="rotate(-4 13 15)"/><rect x="21" y="12" width="11" height="13" rx="1" fill="#FFF6D6" transform="rotate(3 26 18)"/><line x1="10" y1="15" x2="17" y2="14.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="10" y1="17.5" x2="16" y2="17" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="17" x2="30" y2="17.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="20" x2="29" y2="20.4" stroke="#E7D6C4" stroke-width="1.2"/><circle cx="13.5" cy="11.5" r="1.8" fill="#F07C1E"/><circle cx="26.5" cy="12.5" r="1.8" fill="#D64545"/><rect x="9" y="32" width="3" height="5" fill="#8E4F1D"/><rect x="28" y="32" width="3" height="5" fill="#8E4F1D"/></svg><h1>新竹初日內部電子佈告欄</h1></div>
+    <div class="search"><input id="q" type="search" placeholder="搜尋公告標題、內容、附件名稱…"></div>
+    <div class="spacer hide-m"></div>
+    <button class="btn small" id="newBtn">＋ 新增公告</button>
+    <div class="user-chip" id="userChip">
+      <div class="avatar" id="avatar"></div>
+      <div class="meta"><div id="meName"></div><small id="meRole"></small></div>
+      <div class="dropdown hidden" id="userMenu">
+        <button id="pwBtn">修改密碼</button>
+        <button id="logoutBtn">登出</button>
+      </div>
+    </div>
+  </header>
+  <div class="body">
+    <nav id="nav"></nav>
+    <main id="main"></main>
+  </div>
+</section>
+
+<div id="modalRoot"></div>
+
+<script>
+/* =====================================================================
+   設定：填入 Supabase 專案資訊（Supabase 後台 → Project Settings → API）
+   - SUPABASE_ANON_KEY 留空 = 示範模式
+   - anon key 是公開金鑰，放在網頁裡是正常的；資料安全由資料庫的 RLS 權限保護
+   - 千萬不要把 service_role key 放進來
+   ===================================================================== */
+const SUPABASE_URL = 'https://adsshdsenidszzprdajx.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_tMZH3yrv1d63xUsZjdtSSw_JIFdgOqY';
+
+/* ---------- 公告分類 ---------- */
+/* 分類由資料庫 bb_categories 載入，管理員可在「分類管理」新增／改名／刪除／排序
+   kind: 'list' = 一般公告列表；'files' = 檔案查詢（PDF 牆）
+   sensitive: 發公告時提醒限定可見職務（例如獎金） */
+const CatRow = (key, parent, name, sort, kind='list', sensitive=false) => ({ key, parent, name, sort, kind, sensitive });
+const DEFAULT_CATS = [
+  CatRow('treatment',null,'療程相關',1),
+  CatRow('content','treatment','療程內容',1), CatRow('conditions','treatment','療程附加條件及細項',2),
+  CatRow('gifts','treatment','可免費贈送藥物品項',3), CatRow('notes','treatment','療程注意事項',4),
+  CatRow('bonus','treatment','各療程獎金',5,'list',true), CatRow('iv','treatment','點滴售價及套裝售價',6),
+  CatRow('booking',null,'預約時段相關',2),
+  CatRow('sb','booking','SB 預約系統規則',1), CatRow('schedule','booking','每月門診表',2),
+  CatRow('meds',null,'藥品及保健品',3),
+  CatRow('stockout','meds','缺貨公告',1), CatRow('ingredient','meds','成分異動公告',2), CatRow('pdf','meds','保健品 PDF 查詢',3,'files'),
+  CatRow('reward',null,'獎金相關',4),
+  CatRow('attribution','reward','獎金歸屬',1,'list',true),
+];
+let CATS = [];
+function buildCats(rows){
+  const bySort = (a,b) => (a.sort-b.sort) || a.name.localeCompare(b.name,'zh-Hant');
+  CATS = rows.filter(r=>!r.parent).sort(bySort).map(g => ({ ...g, subs: rows.filter(r=>r.parent===g.key).sort(bySort) }));
+}
+const JOBS = ['主管','醫師','櫃台客服','護理師','藥師','營養師','跟診助理','健康顧問'];
+const PERMS = { admin:'管理員', editor:'可發公告', viewer:'僅瀏覽' };
+const FB_TYPES = ['工作流程','設備／環境','系統／佈告欄','人員協作','病人服務','其他'];
+const FB_STATUS = { new:'待處理', doing:'處理中', done:'已完成' };
+const findSub = (c,s) => { const g = CATS.find(x=>x.key===c); return g && g.subs.find(x=>x.key===s); };
+const subName = (c,s) => (findSub(c,s)||{}).name || '未分類';
+const catName = c => (CATS.find(x=>x.key===c)||{}).name || '未分類';
+const newKey = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+/* ---------- 小工具 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now());
+const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD（本地時間）
+const fmt = t => { if(!t) return ''; const d = new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const fmtD = d => d ? d.replace(/-/g,'/') : '';
+const isExpired = p => p.expire_date && p.expire_date < today();
+const isPdf = a => /pdf/i.test(a.type || '') || /\.pdf$/i.test(a.name || '');
+const isImg = a => /^image\//i.test(a.type || '') || /\.(png|jpe?g|gif|webp)$/i.test(a.name || '');
+const sizeStr = n => n > 1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(n/1024))+' KB';
+function toast(msg, cls='', onClick){ document.querySelectorAll('.toast').forEach(x=>x.remove()); const t = document.createElement('div'); t.className = 'toast ' + cls; t.textContent = msg; if(onClick){ t.onclick = () => { onClick(); t.remove(); }; } document.body.appendChild(t); setTimeout(()=>t.remove(), onClick ? 8000 : 2600); }
+
+/* ---------- 簡易排版（Markdown 子集）---------- */
+function inline(s){
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/==(.+?)==/g,'<mark>$1</mark>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(src){
+  const lines = String(src||'').replace(/\r/g,'').split('\n');
+  let out = '', i = 0, para = [];
+  const flush = () => { if(para.length){ out += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } };
+  while(i < lines.length){
+    const l = lines[i];
+    if(/^\s*\|/.test(l)){
+      flush(); const rows = [];
+      while(i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const body = rows.filter(r => !/^\s*\|[\s:\-|]+\|\s*$/.test(r));
+      if(!body.length) continue;
+      out += '<div class="table-wrap"><table><thead><tr>' + cells(body[0]).map(c=>'<th>'+inline(c)+'</th>').join('') + '</tr></thead><tbody>';
+      body.slice(1).forEach(r => out += '<tr>' + cells(r).map(c=>'<td>'+inline(c)+'</td>').join('') + '</tr>');
+      out += '</tbody></table></div>'; continue;
+    }
+    let m;
+    if((m = l.match(/^(#{1,3})\s+(.*)/))){ flush(); out += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; i++; continue; }
+    if(/^\s*[-*]\s+/.test(l)){ flush(); out += '<ul>'; while(i<lines.length && /^\s*[-*]\s+/.test(lines[i])) out += '<li>'+inline(lines[i++].replace(/^\s*[-*]\s+/,''))+'</li>'; out += '</ul>'; continue; }
+    if(/^\s*\d+[.)]\s+/.test(l)){ flush(); out += '<ol>'; while(i<lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) out += '<li>'+inline(lines[i++].replace(/^\s*\d+[.)]\s+/,''))+'</li>'; out += '</ol>'; continue; }
+    if(!l.trim()){ flush(); i++; continue; }
+    para.push(l); i++;
+  }
+  flush(); return out;
+}
+const plain = s => String(s||'').replace(/[#*|=\-]+/g,' ').replace(/\s+/g,' ').trim();
+
+/* =====================================================================
+   資料存取層：Supabase（正式）或 Demo（示範）
+   ===================================================================== */
+const DEMO = !SUPABASE_ANON_KEY;
+let api;
+
+function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>no(new Error('無法載入 '+src)); document.head.appendChild(s); }); }
+
+async function makeSupabaseApi(){
+  await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const chk = ({data, error}) => { if(error) throw new Error(error.message); return data; };
+  // Supabase 每次最多回傳 1000 筆，資料多時分批讀取
+  const all = async build => { const out = []; for(let from = 0; ; from += 1000){ const d = chk(await build().range(from, from + 999)); out.push(...d); if(d.length < 1000) return out; } };
+  let myId = null;
+  return {
+    async session(){ const { data } = await sb.auth.getSession(); myId = data.session?.user?.id || null; return data.session; },
+    async signIn(email, pw){ chk(await sb.auth.signInWithPassword({ email, password: pw })); return this.session(); },
+    async signOut(){ await sb.auth.signOut(); myId = null; },
+    async changePw(pw){ chk(await sb.auth.updateUser({ password: pw })); },
+    async me(){ return chk(await sb.from('bb_staff').select('*').eq('user_id', myId).maybeSingle()); },
+    async posts(){ return all(() => sb.from('bb_posts').select('*').order('created_at', { ascending:false }).order('id')); },
+    async myReads(){ return all(() => sb.from('bb_reads').select('*').eq('user_id', myId).order('post_id')); },
+    // 閱讀行為：全部經由資料庫函式寫入，時間以伺服器為準
+    async logLogin(){ await sb.rpc('bb_log_login'); },
+    async logOpen(post_id){ return chk(await sb.rpc('bb_log_open', { p_post: post_id })); },
+    async logClose(log_id, seconds){ await sb.rpc('bb_log_close', { p_log: log_id, p_seconds: seconds }); },
+    async logFile(post_id, name){ await sb.rpc('bb_log_file', { p_post: post_id, p_name: name }); },
+    async ack(post_id){ chk(await sb.rpc('bb_ack', { p_post: post_id })); },
+    async bulkAck(ids, statement){ return chk(await sb.rpc('bb_bulk_ack', { p_posts: ids, p_statement: statement })); },
+    async readsFor(post_id){ return all(() => sb.from('bb_reads').select('*').eq('post_id', post_id).order('user_id')); },
+    async allReads(){ return all(() => sb.from('bb_reads').select('*').order('post_id').order('user_id')); },
+    async activity({ user_id, post_id, limit = 500 } = {}){
+      const out = [];
+      for(let from = 0; from < limit; from += 1000){
+        let q = sb.from('bb_activity').select('*').order('created_at', { ascending:false }).order('id', { ascending:false });
+        if(user_id) q = q.eq('user_id', user_id);
+        if(post_id) q = q.eq('post_id', post_id);
+        const d = chk(await q.range(from, Math.min(from + 999, limit - 1)));
+        out.push(...d); if(d.length < 1000) break;
+      }
+      return out;
+    },
+    async activitySummary(){ return chk(await sb.rpc('bb_activity_summary')); },
+    async versions(post_id){ return chk(await sb.from('bb_post_versions').select('*').eq('post_id', post_id).order('created_at', { ascending:false })); },
+    async archivePost(id, on){ chk(await sb.from('bb_posts').update({ archived_at: on ? new Date().toISOString() : null }).eq('id', id)); },
+    async savePost(p){
+      const row = { ...p }; delete row.id; delete row.created_at; delete row.updated_at; delete row.created_by;
+      if(p.id) return chk(await sb.from('bb_posts').update(row).eq('id', p.id).select().single());
+      return chk(await sb.from('bb_posts').insert(row).select().single());
+    },
+    async deletePost(p){
+      const paths = (p.attachments||[]).map(a=>a.path).filter(Boolean);
+      if(paths.length) await sb.storage.from('bb-files').remove(paths);
+      chk(await sb.from('bb_posts').delete().eq('id', p.id));
+    },
+    async upload(file, folder){
+      const ext = (file.name.match(/\.[a-z0-9]+$/i)||[''])[0].toLowerCase();
+      const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2,8)}${ext}`;
+      chk(await sb.storage.from('bb-files').upload(path, file, { contentType: file.type || undefined }));
+      return { name: file.name, path, size: file.size, type: file.type };
+    },
+    async removeFiles(paths){ if(paths.length) await sb.storage.from('bb-files').remove(paths); },
+    async fileUrl(a){ return chk(await sb.storage.from('bb-files').createSignedUrl(a.path, 3600)).signedUrl; },
+    async staff(){ return chk(await sb.from('bb_staff').select('*').order('job_role').order('name')); },
+    async createStaff(email, password, name, job, perm){ return chk(await sb.rpc('bb_create_staff', { p_email: email, p_password: password || null, p_name: name, p_job: job, p_perm: perm })); },
+    async resetPassword(user_id, password){ chk(await sb.rpc('bb_reset_password', { p_user: user_id, p_password: password })); },
+    async updateStaff(user_id, patch){ chk(await sb.from('bb_staff').update(patch).eq('user_id', user_id)); },
+    subscribe(cb){ sb.channel('bb-posts').on('postgres_changes', { event:'*', schema:'public', table:'bb_posts' }, cb).subscribe(); },
+    subscribeFeedback(cb){ sb.channel('bb-feedback').on('postgres_changes', { event:'INSERT', schema:'public', table:'bb_feedback' }, cb).subscribe(); },
+    async categories(){ return chk(await sb.from('bb_categories').select('*')); },
+    async saveCategory(row){ chk(await sb.from('bb_categories').upsert(row, { onConflict:'key' })); },
+    async deleteCategory(key){ chk(await sb.from('bb_categories').delete().eq('key', key)); },
+    async feedback(){ return chk(await sb.from('bb_feedback').select('*').order('created_at', { ascending:false })); },
+    async addFeedback({ type, content }){
+      // 一律實名：姓名由資料庫依登入帳號自動帶入，無法冒名
+      chk(await sb.from('bb_feedback').insert({ type, content, user_id: myId }));
+    },
+    async updateFeedback(id, patch){ chk(await sb.from('bb_feedback').update(patch).eq('id', id)); },
+  };
+}
+
+const BULK_STATEMENT = '本人已逐一閱讀上列所有公告，並清楚了解佈達內容。確認後，日後不得以「不知道」「公告不清楚」「公告改來改去」等理由主張未被告知。';
+
+function makeDemoApi(){
+  const S = [
+    ['u1','ching@cofit.me','姚靜','主管','admin'], ['u2','nurse@demo','林護理師','護理師','editor'],
+    ['u3','front@demo','陳客服','櫃台客服','viewer'], ['u4','rd@demo','王營養師','營養師','viewer'],
+    ['u5','ph@demo','張藥師','藥師','editor'], ['u6','asst@demo','李助理','跟診助理','viewer'], ['u7','hc@demo','吳顧問','健康顧問','viewer'],
+  ].map(([user_id,email,name,job_role,perm]) => ({ user_id, email, name, job_role, perm, active:true }));
+  const ago = d => new Date(Date.now() - d*864e5).toISOString();
+  const P = (category, subcategory, title, body, extra={}) => ({ id: uid(), category, subcategory, title, body, pinned:false, important:false, require_ack:false, visible_roles:[], attachments:[], effective_date:null, expire_date:null, author_name:'姚靜', created_at: ago(extra.d ?? 1), updated_at: ago(extra.d ?? 1), ...extra });
+  const posts = [
+    P('treatment','content','【範例】體重管理療程 A 方案內容','## 療程包含\n- 醫師初診評估 1 次\n- 營養師諮詢 4 次\n- 身體組成檢測 每月 1 次\n\n## 適用對象\nBMI ≥ 24 或體脂率超標者，**需經醫師評估**。',{pinned:true,d:6}),
+    P('treatment','conditions','【範例】A 方案附加條件','1. 需於首次療程前完成抽血\n2. 療程期限 **3 個月內** 使用完畢\n3. 不得與其他優惠併用',{d:5}),
+    P('treatment','gifts','【範例】本月可免費贈送藥物品項','| 品項 | 數量上限 | 備註 |\n|---|---|---|\n| 範例品項 A | 1 盒 | 購買 A 方案 |\n| 範例品項 B | 2 包 | 續約客 |',{d:4}),
+    P('treatment','notes','【範例】療程注意事項（施打前衛教）','- 施打前 2 小時避免空腹\n- 若有懷孕或哺乳 ==務必告知醫師==\n- 施打後 24 小時內避免劇烈運動',{important:true,require_ack:true,d:2}),
+    P('treatment','bonus','【範例】各療程獎金表','| 療程 | 獎金 |\n|---|---|\n| A 方案 | 範例金額 |\n| B 方案 | 範例金額 |',{visible_roles:['營養師','健康顧問','主管'],d:3}),
+    P('treatment','iv','【範例】點滴單次與套裝售價','| 點滴 | 單次 | 套裝（5 次） |\n|---|---|---|\n| 範例點滴 1 | $0,000 | $00,000 |\n| 範例點滴 2 | $0,000 | $00,000 |',{d:7}),
+    P('booking','sb','【範例】SB 預約系統規則','## 預約原則\n1. 初診需預留 **40 分鐘**\n2. 回診 20 分鐘\n3. 同一時段最多 3 位\n\n取消預約需於 24 小時前完成。',{pinned:true,require_ack:true,d:8}),
+    P('booking','schedule','【範例】12 月門診表','12 月門診表請見附件圖片，臨時異動會另行公告。',{d:1}),
+    P('meds','stockout','【範例】範例保健品 C 暫時缺貨','預計 12/10 到貨，期間請引導客人改用 **範例保健品 D**。',{important:true,expire_date:'2026-12-10',d:0}),
+    P('meds','ingredient','【範例】範例保健品 E 成分異動','新批號起，每份 ==維生素 D 由 800 IU 調整為 1000 IU==，衛教時請更新說明。',{require_ack:true,d:2}),
+    P('meds','pdf','【範例】範例保健品 F 產品說明','產品說明書 PDF 請見附件。',{d:10}),
+    P('booking','schedule','【範例】10 月門診表（已封存）','10 月門診表，已由 11 月門診表取代。',{d:40, archived_at: new Date(Date.now()-25*864e5).toISOString()}),
+    P('reward','attribution','【範例】獎金歸屬原則','1. 以 **首次成交** 的人員為歸屬\n2. 續約由當期負責營養師取得\n3. 有爭議時由店長裁定',{visible_roles:['營養師','健康顧問','主管'],require_ack:true,d:9}),
+  ];
+  const R = (pi, user_id, d, ackD, method) => ({ post_id: posts[pi].id, user_id, read_at: ago(d), first_opened_at: method==='bulk-skip' ? null : ago(d), last_opened_at: method==='bulk-skip' ? null : ago(d), open_count: method==='bulk-skip' ? 0 : 1, acked_at: ackD==null ? null : ago(ackD), ack_method: method==='bulk-skip' ? 'bulk' : (ackD==null ? null : (method||'single')) });
+  const reads = [ R(0,'u3',1), R(6,'u4',2,2), R(3,'u6',1,1,'bulk-skip'), R(6,'u6',1,1,'bulk-skip'), R(9,'u6',1.2,1,'bulk'), R(0,'u6',1.5) ];
+  let actId = 100;
+  const A = (user_id, action, d, extra={}) => ({ id: ++actId, user_id, action, created_at: ago(d), post_id:null, post_title:null, detail:null, duration_sec:null, ...extra });
+  const activity = [
+    A('u3','login',1.01), A('u3','open',1,{ post_id: posts[0].id, post_title: posts[0].title, duration_sec: 48 }),
+    A('u4','login',2.01), A('u4','open',2,{ post_id: posts[6].id, post_title: posts[6].title, duration_sec: 126 }), A('u4','ack',2,{ post_id: posts[6].id, post_title: posts[6].title }),
+    A('u6','login',1.6), A('u6','open',1.5,{ post_id: posts[0].id, post_title: posts[0].title, duration_sec: 3 }), A('u6','open',1.2,{ post_id: posts[9].id, post_title: posts[9].title, duration_sec: 5 }),
+    A('u6','bulk_ack',1,{ detail:{ count:3, skipped_count:2, statement: BULK_STATEMENT, posts:[ { id: posts[3].id, title: posts[3].title, skipped:true }, { id: posts[6].id, title: posts[6].title, skipped:true }, { id: posts[9].id, title: posts[9].title, skipped:false } ] } }),
+  ];
+  const versions = [];
+  const blobs = {};
+  const cats = JSON.parse(JSON.stringify(DEFAULT_CATS));
+  const fb = [
+    { id: uid(), type:'工作流程', content:'【範例】晚班交接時常漏掉隔天要回診的病人，希望交接單加一欄「明日回診」。', user_id:'u3', author_name:'陳客服', status:'new', reply:null, created_at: ago(1), updated_at: ago(1) },
+    { id: uid(), type:'設備／環境', content:'【範例】二診的血壓計數值偏高，建議送校正。', user_id:'u6', author_name:'李助理', status:'doing', reply:'已聯絡廠商，下週二來校正。', created_at: ago(3), updated_at: ago(2) },
+  ];
+  let me = null, listeners = [], fbListeners = [];
+  const visible = p => !p.visible_roles.length || p.visible_roles.includes(me.job_role) || ['admin','editor'].includes(me.perm);
+  const clone = o => JSON.parse(JSON.stringify(o));
+  return {
+    demoStaff: S,
+    async session(){ return me ? { user:{ id: me.user_id } } : null; },
+    async signIn(userId){ me = S.find(s=>s.user_id===userId); return this.session(); },
+    async signOut(){ me = null; },
+    async changePw(){},
+    async me(){ return clone(me); },
+    async posts(){ return clone(posts.filter(p => visible(p) && (!p.archived_at || ['admin','editor'].includes(me.perm))).sort((a,b)=>b.created_at.localeCompare(a.created_at))); },
+    async myReads(){ return clone(reads.filter(r=>r.user_id===me.user_id)); },
+    async logLogin(){ activity.push(A(me.user_id,'login',0)); },
+    async logOpen(post_id){
+      const p = posts.find(x=>x.id===post_id), now = new Date().toISOString();
+      let r = reads.find(r=>r.post_id===post_id && r.user_id===me.user_id);
+      if(!r){ r = { post_id, user_id: me.user_id, read_at: now, first_opened_at: now, last_opened_at: now, open_count: 0, acked_at:null, ack_method:null }; reads.push(r); }
+      r.first_opened_at = r.first_opened_at || now; r.last_opened_at = now; r.open_count++;
+      const a = A(me.user_id,'open',0,{ post_id, post_title: p.title }); activity.push(a); return a.id;
+    },
+    async logClose(id, sec){ const a = activity.find(x=>x.id===id); if(a && a.duration_sec==null) a.duration_sec = Math.min(Math.max(sec,0),7200); },
+    async logFile(post_id, name){ const p = posts.find(x=>x.id===post_id); activity.push(A(me.user_id,'file',0,{ post_id, post_title: p && p.title, detail:{ name } })); },
+    async ack(post_id){
+      const r = reads.find(r=>r.post_id===post_id && r.user_id===me.user_id);
+      if(!r || !r.first_opened_at) throw new Error('請先打開公告閱讀');
+      r.acked_at = new Date().toISOString(); r.ack_method = 'single';
+      activity.push(A(me.user_id,'ack',0,{ post_id, post_title: posts.find(x=>x.id===post_id).title }));
+    },
+    async bulkAck(ids, statement){
+      const now = new Date().toISOString(), T = x => x ? Date.parse(x) : 0;
+      const list = posts.filter(p => ids.includes(p.id) && !p.archived_at && visible(p) && !(p.expire_date && p.expire_date < today())).filter(p => {
+        const r = reads.find(r=>r.post_id===p.id && r.user_id===me.user_id);
+        return !(r && r.acked_at && (!p.revised_at || T(r.acked_at) >= T(p.revised_at)));
+      });
+      if(!list.length) throw new Error('沒有需要確認的公告');
+      const items = list.map(p => {
+        let r = reads.find(r=>r.post_id===p.id && r.user_id===me.user_id);
+        const skipped = !r || !r.first_opened_at || (p.revised_at && T(r.last_opened_at) < T(p.revised_at));
+        if(!r){ r = { post_id:p.id, user_id: me.user_id, read_at: now, first_opened_at:null, last_opened_at:null, open_count:0 }; reads.push(r); }
+        r.acked_at = now; r.ack_method = 'bulk';
+        return { id:p.id, title:p.title, skipped };
+      });
+      const sk = items.filter(i=>i.skipped).length;
+      activity.push(A(me.user_id,'bulk_ack',0,{ detail:{ count: items.length, skipped_count: sk, posts: items, statement } }));
+      return { count: items.length, skipped_count: sk };
+    },
+    async readsFor(post_id){ return clone(reads.filter(r=>r.post_id===post_id)); },
+    async allReads(){ return clone(reads); },
+    async activity({ user_id, post_id, limit = 500 } = {}){
+      if(me.perm!=='admin') return [];
+      return clone(activity.filter(a => (!user_id || a.user_id===user_id) && (!post_id || a.post_id===post_id)).sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0, limit));
+    },
+    async activitySummary(){
+      const m = {};
+      activity.forEach(a => {
+        const o = m[a.user_id] = m[a.user_id] || { user_id:a.user_id, last_login:null, last_activity:null, opens:0, bulk_count:0, skipped_total:0 };
+        if(a.action==='login' && (!o.last_login || a.created_at > o.last_login)) o.last_login = a.created_at;
+        if(!o.last_activity || a.created_at > o.last_activity) o.last_activity = a.created_at;
+        if(a.action==='open') o.opens++;
+        if(a.action==='bulk_ack'){ o.bulk_count++; o.skipped_total += a.detail.skipped_count; }
+      });
+      return Object.values(m);
+    },
+    async versions(post_id){ return clone(versions.filter(v=>v.post_id===post_id).reverse()); },
+    async archivePost(id, on){ const p = posts.find(x=>x.id===id); p.archived_at = on ? new Date().toISOString() : null; listeners.forEach(f=>f({eventType:'UPDATE', new: p})); },
+    async savePost(p){
+      if(!['admin','editor'].includes(me.perm)) throw new Error('沒有發佈權限');
+      const now = new Date().toISOString();
+      if(p.id){
+        const i = posts.findIndex(x=>x.id===p.id), old = posts[i];
+        const major = !!p.revised_at && p.revised_at !== old.revised_at;
+        if(old.title !== p.title || old.body !== p.body || JSON.stringify(old.attachments) !== JSON.stringify(p.attachments))
+          versions.push({ id: uid(), post_id: old.id, title: old.title, body: old.body, attachments: clone(old.attachments), major, edited_by: me.user_id, edited_by_name: me.name, created_at: now });
+        posts[i] = { ...old, ...clone(p), revised_at: major ? now : old.revised_at || null, updated_at: now };
+        listeners.forEach(f=>f({eventType:'UPDATE', new: posts[i]})); return clone(posts[i]);
+      }
+      const n = { ...clone(p), id: uid(), revised_at: null, archived_at: p.archived_at ? now : null, created_at: now, updated_at: now, created_by: me.user_id }; posts.push(n); listeners.forEach(f=>f({eventType:'INSERT', new:n})); return clone(n);
+    },
+    async deletePost(p){ if(me.perm!=='admin') throw new Error('只有管理員可以永久刪除'); const i = posts.findIndex(x=>x.id===p.id); if(i>=0) posts.splice(i,1); },
+    async upload(file){ const path = 'demo/' + uid(); blobs[path] = URL.createObjectURL(file); return { name:file.name, path, size:file.size, type:file.type }; },
+    async removeFiles(){},
+    async fileUrl(a){ if(blobs[a.path]) return blobs[a.path]; throw new Error('示範資料沒有實際檔案，請自行新增公告並上傳檔案測試'); },
+    async staff(){ return clone(S); },
+    async createStaff(email, password, name, job_role, perm){ if(me.perm!=='admin') throw new Error('只有管理員可以新增人員'); email = email.toLowerCase(); const ex = S.find(s=>s.email===email); if(ex){ Object.assign(ex,{name,job_role,perm,active:true}); return 'linked'; } if(!password || password.length < 8) throw new Error('新帳號需要設定至少 8 碼的密碼'); S.push({ user_id: uid(), email, name, job_role, perm, active:true }); return 'created'; },
+    async resetPassword(user_id, password){ if(me.perm!=='admin') throw new Error('只有管理員可以重設密碼'); if(password.length < 8) throw new Error('密碼至少 8 碼'); },
+    async updateStaff(user_id, patch){ Object.assign(S.find(s=>s.user_id===user_id), patch); },
+    subscribe(cb){ listeners.push(cb); },
+    subscribeFeedback(cb){ fbListeners.push(cb); },
+    async categories(){ return clone(cats); },
+    async saveCategory(row){ if(me.perm!=='admin') throw new Error('只有管理員可以管理分類'); const i = cats.findIndex(c=>c.key===row.key); if(i>=0) cats[i] = { ...cats[i], ...row }; else cats.push({ ...row }); },
+    async deleteCategory(key){ if(me.perm!=='admin') throw new Error('只有管理員可以管理分類'); for(let i=cats.length-1;i>=0;i--) if(cats[i].key===key || cats[i].parent===key) cats.splice(i,1); },
+    async feedback(){ return clone(fb.filter(f => me.perm==='admin' || f.user_id===me.user_id).sort((a,b)=>b.created_at.localeCompare(a.created_at))); },
+    async addFeedback({ type, content }){
+      const f = { id: uid(), type, content, user_id: me.user_id, author_name: me.name, status:'new', reply:null, created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+      fb.push(f); fbListeners.forEach(cb=>cb({ eventType:'INSERT', new: f }));
+    },
+    async updateFeedback(id, patch){ if(me.perm!=='admin') throw new Error('只有管理員可以處理建議'); Object.assign(fb.find(f=>f.id===id), patch, { updated_at: new Date().toISOString() }); },
+  };
+}
+
+/* =====================================================================
+   狀態與畫面
+   ===================================================================== */
+const st = { me:null, posts:[], reads:{}, staff:[], feedback:[], view:{ type:'home' }, q:'', filter:'all', showExpired:false, fbFilter:'open', recUser:null };
+let collapsed = new Set();
+try { collapsed = new Set(JSON.parse(localStorage.getItem('bb_collapsed') || '[]')); } catch {}
+const saveCollapsed = () => { try { localStorage.setItem('bb_collapsed', JSON.stringify([...collapsed])); } catch {} };
+const canEdit = () => st.me && ['admin','editor'].includes(st.me.perm);
+const isAdmin = () => st.me && st.me.perm === 'admin';
+const T = x => x ? Date.parse(x) : 0;
+const isArchived = p => !!p.archived_at;
+const livePosts = () => st.posts.filter(p => !p.archived_at);
+// r = 某人對某公告的閱讀紀錄；公告若有「重大修改」，修改前的閱讀／確認不算數
+const seenCurrentR = (p, r) => !!r && (!p.revised_at || T(r.last_opened_at) >= T(p.revised_at) || T(r.acked_at) >= T(p.revised_at));
+const ackedCurrentR = (p, r) => !!(r && r.acked_at && (!p.revised_at || T(r.acked_at) >= T(p.revised_at)));
+const openedCurrentR = (p, r) => !!(r && r.first_opened_at && (!p.revised_at || T(r.last_opened_at) >= T(p.revised_at)));
+function readStatus(p, r){
+  if(p.require_ack){
+    if(ackedCurrentR(p, r)) return r.ack_method === 'bulk' && !openedCurrentR(p, r) ? { rank:1, ok:true, cls:'warn', label:'一鍵確認・未開啟' } : { rank:3, ok:true, cls:'ok', label: r.ack_method === 'bulk' ? '已確認（一鍵）' : '已確認' };
+    if(openedCurrentR(p, r)) return { rank:2, ok:false, cls:'read', label:'已讀未確認' };
+    return { rank:0, ok:false, cls:'no', label: r && r.acked_at ? '修改後未讀' : '未讀' };
+  }
+  if(openedCurrentR(p, r)) return { rank:3, ok:true, cls:'ok', label:'已讀' };
+  if(seenCurrentR(p, r)) return { rank:1, ok:true, cls:'warn', label:'一鍵確認・未開啟' };
+  return { rank:0, ok:false, cls:'no', label:'未讀' };
+}
+const readOf = p => st.reads[p.id];
+const isUnread = p => !seenCurrentR(p, readOf(p));
+const ackedCurrent = p => ackedCurrentR(p, readOf(p));
+const needsAck = p => p.require_ack && !ackedCurrent(p);
+const fmtDur = sec => { sec = Math.round(sec || 0); if(!sec) return ''; const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), x = sec%60; return (h ? h+' 小時 ' : '') + (m ? m+' 分 ' : '') + (h ? '' : x+' 秒'); };
+
+async function boot(){
+  try { api = DEMO ? makeDemoApi() : await makeSupabaseApi(); }
+  catch(e){ document.body.innerHTML = `<div style="padding:40px;font-family:sans-serif">無法連線到伺服器：${esc(e.message)}<br>請確認網路後重新整理。</div>`; return; }
+  if(DEMO){
+    $('#emailField').classList.add('hidden'); $('#pwField').classList.add('hidden');
+    $('#loginEmail').required = false; $('#loginPw').required = false;
+    $('#demoUserField').classList.remove('hidden'); $('#demoTip').classList.remove('hidden');
+    const opts = api.demoStaff.map(s=>`<option value="${s.user_id}">${esc(s.name)}（${s.job_role}・${PERMS[s.perm]}）</option>`).join('');
+    $('#demoUser').innerHTML = opts; $('#demoSwitch').innerHTML = opts;
+  }
+  const s = await api.session();
+  if(s) await enter(); else showLogin();
+}
+
+function showLogin(){ $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); }
+
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault(); $('#loginErr').textContent = ''; $('#loginBtn').disabled = true;
+  try {
+    if(DEMO) await api.signIn($('#demoUser').value);
+    else await api.signIn($('#loginEmail').value.trim(), $('#loginPw').value);
+    await enter();
+  } catch(err){ $('#loginErr').textContent = /Invalid login/i.test(err.message) ? 'Email 或密碼錯誤' : err.message; }
+  $('#loginBtn').disabled = false;
+};
+
+let subscribed = false;
+async function enter(){
+  st.me = await api.me();
+  if(!st.me || !st.me.active){
+    await api.signOut(); showLogin();
+    $('#loginErr').textContent = '這個帳號尚未開通佈告欄權限，請聯絡店長。'; return;
+  }
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  if(DEMO){ $('#demoBar').classList.remove('hidden'); $('#demoSwitch').value = st.me.user_id; }
+  $('#avatar').textContent = st.me.name.length > 1 ? st.me.name.slice(-2) : st.me.name;
+  $('#meName').textContent = st.me.name;
+  $('#meRole').textContent = `${st.me.job_role}・${PERMS[st.me.perm]}`;
+  $('#newBtn').classList.toggle('hidden', !canEdit());
+  api.logLogin().catch(()=>{});
+  await refresh();
+  if(!subscribed){
+    subscribed = true;
+    api.subscribe(async ev => {
+      const wasNew = ev.eventType === 'INSERT';
+      await refresh(false);
+      if(wasNew && ev.new && ev.new.created_by !== st.me.user_id){
+        const p = st.posts.find(x=>x.id===ev.new.id);
+        if(p) toast(`📢 新公告：${p.title}（點我查看）`, 'new', () => openPost(p.id));
+      }
+    });
+    api.subscribeFeedback(async ev => {
+      if(!isAdmin()) return;
+      st.feedback = await api.feedback().catch(()=>st.feedback);
+      render();
+      toast(`💡 收到新的改進建議（點我查看）`, 'new', () => { st.view = {type:'feedback'}; st.fbFilter = 'open'; render(); });
+    });
+  }
+}
+
+async function refresh(full = true){
+  const [posts, reads, cats, fb] = await Promise.all([api.posts(), api.myReads(), api.categories().catch(()=>null), api.feedback().catch(()=>[])]);
+  buildCats(cats && cats.length ? cats : DEFAULT_CATS);
+  st.feedback = fb;
+  st.posts = posts; st.reads = Object.fromEntries(reads.map(r=>[r.post_id, r]));
+  if(full || canEdit()) st.staff = await api.staff().catch(()=>[]);
+  render();
+}
+
+/* ---------- 側邊選單 ---------- */
+function renderNav(){
+  const live = livePosts().filter(p=>!isExpired(p));
+  const unread = f => { const n = live.filter(p=>f(p) && isUnread(p)).length; return n ? `<span class="count">${n}</span>` : ''; };
+  const v = st.view;
+  const item = (label, view, cnt='', cls='') => `<button class="nav-item ${cls} ${JSON.stringify(view)===JSON.stringify(v)?'active':''}" data-view='${JSON.stringify(view)}'><span>${label}</span>${cnt}</button>`;
+  let h = item('🏠 最新公告', {type:'home'}, unread(()=>true));
+  const ackN = live.filter(needsAck).length;
+  h += item('✅ 待我確認', {type:'ack'}, ackN ? `<span class="count">${ackN}</span>` : '');
+  const fbN = isAdmin() ? st.feedback.filter(f=>f.status==='new').length : 0;
+  h += item('💡 改進建議', {type:'feedback'}, fbN ? `<span class="count">${fbN}</span>` : '');
+  CATS.forEach(c => {
+    const closed = collapsed.has(c.key) && !(v.type==='sub' && v.cat===c.key);
+    const n = live.filter(p=>p.category===c.key && c.subs.some(s=>s.key===p.subcategory) && isUnread(p)).length;
+    h += `<div class="group"><button class="group-btn ${closed?'closed':''}" data-g="${esc(c.key)}"><span class="caret">▼</span><span class="gname">${esc(c.name)}</span>${closed && n ? `<span class="count">${n}</span>` : ''}</button>`;
+    if(!closed){
+      c.subs.forEach(s => h += item(esc(s.name), {type:'sub', cat:c.key, sub:s.key}, unread(p=>p.category===c.key && p.subcategory===s.key), 'sub'));
+      if(!c.subs.length) h += '<div class="hint" style="padding:2px 22px">（尚無分頁）</div>';
+    }
+    h += '</div>';
+  });
+  if(canEdit()){
+    h += `<div class="admin-links">${item('🗄️ 歷史公告', {type:'history'}, `<small style="color:var(--ink2)">${st.posts.filter(isArchived).length}</small>`)}`;
+    if(isAdmin()) h += item('📊 閱讀紀錄', {type:'records'}) + item('🗂️ 分類管理', {type:'cats'}) + item('👥 人員管理', {type:'staff'});
+    h += '</div>';
+  }
+  $('#nav').innerHTML = h;
+  $('#nav').querySelectorAll('[data-view]').forEach(b => b.onclick = () => { st.view = JSON.parse(b.dataset.view); st.filter='all'; st.recUser = null; $('#nav').classList.remove('open'); render(); $('#main').scrollTop = 0; });
+  $('#nav').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const k = b.dataset.g; collapsed.has(k) ? collapsed.delete(k) : collapsed.add(k); saveCollapsed(); renderNav(); });
+}
+
+/* ---------- 主內容 ---------- */
+function matchQ(p){
+  if(!st.q) return true;
+  const q = st.q.toLowerCase();
+  return [p.title, p.body, subName(p.category,p.subcategory), ...(p.attachments||[]).map(a=>a.name)].join(' ').toLowerCase().includes(q);
+}
+const postTime = p => Math.max(T(p.created_at), T(p.revised_at));
+function sortPosts(arr){
+  return arr.sort((a,b) => (isExpired(a)-isExpired(b)) || (b.pinned-a.pinned) || (b.important-a.important) || postTime(b) - postTime(a));
+}
+
+function postCard(p){
+  const unread = isUnread(p);
+  const tags = [];
+  if(st.view.type !== 'sub') tags.push(`<span class="tag cat">${esc(subName(p.category,p.subcategory))}</span>`);
+  if(isArchived(p)) tags.push('<span class="tag exp">已封存</span>');
+  if(p.pinned && !isArchived(p)) tags.push('<span class="tag pin">置頂</span>');
+  if(p.important) tags.push('<span class="tag imp">重要</span>');
+  if(p.revised_at) tags.push('<span class="tag rev">已修改</span>');
+  if(isExpired(p) && !isArchived(p)) tags.push('<span class="tag exp">已結束</span>');
+  if(p.require_ack && !isArchived(p)) tags.push(ackedCurrent(p) ? '<span class="tag done">已確認</span>' : '<span class="tag ack">需確認</span>');
+  if(p.visible_roles.length) tags.push(`<span class="tag role">限 ${esc(p.visible_roles.join('、'))}</span>`);
+  const att = (p.attachments||[]).length ? `<span>📎 ${p.attachments.length} 個附件</span>` : '';
+  const dates = p.expire_date ? `<span>⏳ 至 ${fmtD(p.expire_date)}</span>` : (p.effective_date ? `<span>📅 ${fmtD(p.effective_date)} 起</span>` : '');
+  const when = isArchived(p) ? `發佈 ${fmt(p.created_at)}・封存 ${fmt(p.archived_at)}` : (p.revised_at ? `${fmt(p.revised_at)}（重大修改）` : fmt(p.created_at));
+  return `<div class="post ${unread && !isArchived(p)?'unread':''} ${isExpired(p)||isArchived(p)?'expired':''}" data-id="${p.id}">
+    <div class="top">${tags.join('')}</div>
+    <h3>${esc(p.title)}</h3>
+    <div class="excerpt">${esc(plain(p.body).slice(0,140))}</div>
+    <div class="foot"><span>${esc(p.author_name||'')}・${when}</span>${dates}${att}${unread && !isArchived(p)?'<span style="color:var(--orange-d);font-weight:600">● 未讀</span>':''}</div>
+  </div>`;
+}
+
+const bulkTargets = () => livePosts().filter(p => !isExpired(p) && (isUnread(p) || needsAck(p)));
+
+function renderList(title, crumb, arr, opts = {}){
+  let list = sortPosts(arr.filter(matchQ));
+  const expiredN = list.filter(isExpired).length;
+  if(!st.showExpired && !st.q) list = list.filter(p=>!isExpired(p));
+  if(st.filter === 'unread') list = list.filter(isUnread);
+  const bt = bulkTargets();
+  const nUnread = bt.filter(isUnread).length, nAck = bt.filter(needsAck).length;
+  let h = `<div class="page-head"><div><div class="crumb">${esc(crumb)}</div><h2>${esc(title)}</h2></div></div>`;
+  if(opts.alert && bt.length) h += `<div class="alert">🔔 你有 ${nUnread ? `<b>${nUnread}</b> 則未讀` : ''}${nUnread && nAck ? '、' : ''}${nAck ? `<b>${nAck}</b> 則需要確認` : ''}的公告
+      ${nAck ? '<button class="btn small ghost" id="goAck">前往確認</button>' : ''}<button class="btn small" id="bulkBtn" style="${nAck?'margin-left:6px':''}">一鍵確認</button></div>`;
+  if(opts.bulk && bt.length) h += `<div class="alert" style="background:var(--orange-l);color:var(--orange-d)">已經逐一看完了嗎？可以一次確認全部 <b>${bt.length}</b> 則未讀／未確認的公告。<button class="btn small" id="bulkBtn">一鍵確認</button></div>`;
+  if(opts.hint) h += `<p class="hint" style="margin:-6px 0 12px">${opts.hint}</p>`;
+  h += `<div class="filters">
+    <button class="chip ${st.filter==='all'?'on':''}" data-f="all">全部</button>
+    <button class="chip ${st.filter==='unread'?'on':''}" data-f="unread">只看未讀</button>
+    ${expiredN ? `<button class="chip ${st.showExpired?'on':''}" id="expBtn">顯示已結束（${expiredN}）</button>` : ''}
+    ${st.q ? `<span class="chip on">搜尋：${esc(st.q)}</span>` : ''}
+  </div>`;
+  h += list.length ? `<div class="list">${list.map(postCard).join('')}</div>` : `<div class="empty">${st.q ? '找不到符合的公告' : (opts.empty || '目前沒有公告')}</div>`;
+  $('#main').innerHTML = h;
+  $('#main').querySelectorAll('.post').forEach(el => el.onclick = () => openPost(el.dataset.id));
+  $('#main').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { st.filter = b.dataset.f; render(); });
+  const eb = $('#expBtn'); if(eb) eb.onclick = () => { st.showExpired = !st.showExpired; render(); };
+  const ga = $('#goAck'); if(ga) ga.onclick = () => { st.view = {type:'ack'}; render(); };
+  const bb = $('#bulkBtn'); if(bb) bb.onclick = openBulkConfirm;
+}
+
+function renderFileLib(cat, sub){
+  const items = [];
+  const inSub = p => p.category===cat && p.subcategory===sub;
+  livePosts().filter(inSub).forEach(p => (p.attachments||[]).forEach(a => items.push({ p, a })));
+  const q = st.q.toLowerCase();
+  const shown = items.filter(({p,a}) => !q || (p.title+' '+a.name+' '+p.body).toLowerCase().includes(q)).sort((x,y)=>x.p.title.localeCompare(y.p.title,'zh-Hant'));
+  let h = `<div class="page-head"><div><div class="crumb">${esc(catName(cat))}</div><h2>${esc(subName(cat,sub))}</h2></div></div>
+    <p class="hint" style="margin:-6px 0 14px">點檔案直接開啟；用上方搜尋框輸入品名可快速找到。${canEdit()?`新增檔案：按「＋ 新增公告」，分類選「${esc(subName(cat,sub))}」並上傳 PDF。`:''}</p>`;
+  h += shown.length ? `<div class="grid">${shown.map(({p,a},i)=>`<div class="file-card" data-i="${i}"><div class="file-ico">${isPdf(a)?'PDF':'檔案'}</div><div><b>${esc(p.title.replace(/^【.*?】/,''))}</b><small>${esc(a.name)}・${sizeStr(a.size||0)}</small></div></div>`).join('')}</div>`
+    : `<div class="empty">${q?'找不到符合的檔案':'尚未上傳任何檔案'}</div>`;
+  if(shown.length) h += `<h3 style="margin:26px 0 10px;font-size:15px;color:var(--ink2)">相關公告</h3><div class="list">${sortPosts(livePosts().filter(inSub).filter(matchQ)).map(postCard).join('')}</div>`;
+  $('#main').innerHTML = h;
+  $('#main').querySelectorAll('.file-card').forEach(el => el.onclick = () => {
+    const { p, a } = shown[+el.dataset.i];
+    api.logOpen(p.id).then(syncReads).catch(()=>{});   // 從檔案牆直接開附件也算開啟公告
+    openFile(a, p);
+  });
+  $('#main').querySelectorAll('.post').forEach(el => el.onclick = () => openPost(el.dataset.id));
+}
+
+function renderHistory(){
+  if(!canEdit()){ st.view = {type:'home'}; return render(); }
+  const list = st.posts.filter(isArchived).filter(matchQ).sort((a,b) => T(b.archived_at) - T(a.archived_at));
+  $('#main').innerHTML = `<div class="page-head"><div><div class="crumb">公告存檔</div><h2>歷史公告</h2></div></div>
+    <p class="hint" style="margin:-6px 0 14px">封存的公告不會出現在一般列表，一般同仁也看不到；閱讀、確認與修改紀錄都會完整保留。要建檔過去的公告：按「＋ 新增公告」並勾選「直接存入歷史公告」。可用上方搜尋框查詢。</p>
+    ${st.q ? `<div class="filters"><span class="chip on">搜尋：${esc(st.q)}</span></div>` : ''}
+    ${list.length ? `<div class="list">${list.map(postCard).join('')}</div>` : `<div class="empty">${st.q ? '找不到符合的歷史公告' : '目前沒有歷史公告。公告打開後按「封存」就會移到這裡。'}</div>`}`;
+  $('#main').querySelectorAll('.post').forEach(el => el.onclick = () => openPost(el.dataset.id));
+}
+
+function render(){
+  renderNav();
+  const v = st.view;
+  if(v.type === 'home') renderList('最新公告', `你好，${st.me.name}`, livePosts(), { alert:true });
+  else if(v.type === 'ack') renderList('待我確認', '需要閱讀後按「我已了解」', livePosts().filter(needsAck), { empty:'🎉 全部都確認完了', bulk:true });
+  else if(v.type === 'sub' && !findSub(v.cat, v.sub)){ st.view = {type:'home'}; return render(); }
+  else if(v.type === 'sub' && findSub(v.cat, v.sub).kind === 'files') renderFileLib(v.cat, v.sub);
+  else if(v.type === 'sub') renderList(subName(v.cat, v.sub), catName(v.cat), livePosts().filter(p=>p.category===v.cat && p.subcategory===v.sub), {
+    hint: v.sub==='stockout' ? '缺貨公告到了「結束日」會自動移到「已結束」。' : '' });
+  else if(v.type === 'history') renderHistory();
+  else if(v.type === 'records') renderRecords();
+  else if(v.type === 'staff') renderStaff();
+  else if(v.type === 'cats') renderCats();
+  else if(v.type === 'feedback') renderFeedback();
+}
+
+/* ---------- 閱讀行為追蹤（開啟、停留時間、附件） ---------- */
+let viewing = null;
+async function syncReads(){ const reads = await api.myReads(); st.reads = Object.fromEntries(reads.map(r=>[r.post_id, r])); renderNav(); if(!$('#modalRoot').innerHTML) render(); }
+function startView(postId){
+  endView();
+  const v = viewing = { postId, logId:null, acc:0, since: document.hidden ? null : Date.now(), ended:false };
+  api.logOpen(postId).then(id => { v.logId = id; if(v.ended) api.logClose(id, v.secs).catch(()=>{}); syncReads(); }).catch(()=>{});
+}
+function endView(){
+  if(!viewing) return;
+  const v = viewing; viewing = null;
+  if(v.since) v.acc += Date.now() - v.since;
+  v.secs = Math.round(v.acc / 1000); v.ended = true;
+  if(v.logId) api.logClose(v.logId, v.secs).catch(()=>{});
+}
+document.addEventListener('visibilitychange', () => {
+  if(!viewing) return;
+  if(document.hidden){ if(viewing.since){ viewing.acc += Date.now() - viewing.since; viewing.since = null; } }
+  else viewing.since = Date.now();
+});
+window.addEventListener('pagehide', endView);
+
+/* ---------- 檔案開啟 ---------- */
+async function openFile(a, p){
+  const w = window.open('', '_blank'); // 先開視窗避免被手機瀏覽器擋下
+  if(p) api.logFile(p.id, a.name).catch(()=>{});
+  try { const url = await api.fileUrl(a); if(w) w.location = url; else location.href = url; }
+  catch(e){ if(w) w.close(); toast(e.message); }
+}
+
+/* ---------- 彈窗 ---------- */
+function modal(html, onMount, keepView = false){
+  if(!keepView) endView();
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="overlay"><div class="modal">${html}</div></div>`;
+  const ov = root.firstChild;
+  ov.addEventListener('mousedown', e => { if(e.target === ov) closeModal(); });
+  root.querySelectorAll('.close-x').forEach(b => b.onclick = closeModal);
+  onMount && onMount(root);
+}
+function closeModal(){
+  const had = !!$('#modalRoot').innerHTML;
+  endView(); $('#modalRoot').innerHTML = '';
+  if(had && st.me && ['home','ack','sub','history'].includes(st.view.type)) render();   // 更新列表上的未讀標記
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+/* ---------- 一鍵確認 ---------- */
+function openBulkConfirm(){
+  const list = sortPosts(bulkTargets());
+  if(!list.length) return toast('目前沒有需要確認的公告');
+  modal(`<div class="modal-head"><button class="close-x" aria-label="關閉">×</button><h2>一鍵確認公告</h2>
+      <div class="meta">以下 ${list.length} 則公告將一次確認</div></div>
+    <div class="modal-body">
+      <div class="bulk-list">${list.map(p => `<div class="bulk-item"><span>${esc(p.title)}</span>${isUnread(p) ? '<span class="tag imp">未讀</span>' : ''}${needsAck(p) ? '<span class="tag ack">需確認</span>' : ''}</div>`).join('')}</div>
+      <div class="statement"><b>⚠️ 確認聲明</b><p>${esc(BULK_STATEMENT)}</p>
+        <p class="hint" style="margin:6px 0 0">系統會記錄你的確認時間，以及哪些公告在確認前沒有打開過。</p></div>
+      <label class="agree"><input type="checkbox" id="bulkAgree"> 我已閱讀並了解上述聲明</label>
+    </div>
+    <div class="modal-foot"><span class="spacer"></span><button class="btn ghost" id="bulkCancel">取消</button><button class="btn" id="bulkGo" disabled>我確認</button></div>`, root => {
+    $('#bulkCancel').onclick = closeModal;
+    $('#bulkAgree').onchange = e => { $('#bulkGo').disabled = !e.target.checked; };
+    $('#bulkGo').onclick = async () => {
+      const btn = $('#bulkGo'); btn.disabled = true; btn.textContent = '確認中…';
+      try {
+        const r = await api.bulkAck(list.map(p => p.id), BULK_STATEMENT);
+        closeModal(); toast(`已確認 ${r.count} 則公告`);
+        await syncReads(); render();
+      } catch(e){ toast(e.message); btn.disabled = false; btn.textContent = '我確認'; }
+    };
+  });
+}
+
+/* ---------- 公告內容 ---------- */
+async function openPost(id, { relog = true } = {}){
+  const p = st.posts.find(x=>x.id===id); if(!p) return;
+  const r = readOf(p);
+  const tags = [`<span class="tag cat">${esc(catName(p.category))} › ${esc(subName(p.category,p.subcategory))}</span>`];
+  if(isArchived(p)) tags.push('<span class="tag exp">已封存</span>');
+  if(p.pinned) tags.push('<span class="tag pin">置頂</span>');
+  if(p.important) tags.push('<span class="tag imp">重要</span>');
+  if(p.revised_at) tags.push('<span class="tag rev">已修改</span>');
+  if(isExpired(p)) tags.push('<span class="tag exp">已結束</span>');
+  if(p.visible_roles.length) tags.push(`<span class="tag role">限 ${esc(p.visible_roles.join('、'))}</span>`);
+  const range = [p.effective_date && `${fmtD(p.effective_date)} 起`, p.expire_date && `至 ${fmtD(p.expire_date)}`].filter(Boolean).join(' ');
+  const atts = (p.attachments||[]).map((a,i)=>`<div><div class="att"><span>${isPdf(a)?'📄':isImg(a)?'🖼️':'📎'}</span><span class="name">${esc(a.name)} <small style="color:var(--ink2)">${sizeStr(a.size||0)}</small></span><button class="btn small ghost" data-open="${i}">開啟</button></div>${isImg(a)?`<img class="att-img" data-img="${i}" alt="${esc(a.name)}">`:''}</div>`).join('');
+  let ackHtml = '';
+  if(p.require_ack && !isArchived(p)){
+    if(ackedCurrent(p)) ackHtml = `<span class="tag done" style="font-size:13px;padding:5px 12px">✓ 你已於 ${fmt(r.acked_at)} 確認${r.ack_method==='bulk'?'（一鍵確認）':''}</span>`;
+    else ackHtml = `${r && r.acked_at ? '<span class="tag rev" style="font-size:12.5px;padding:5px 10px">公告有重大修改，請重新確認</span>' : ''}<button class="btn" id="ackBtn">我已了解</button>`;
+  }
+  modal(`
+    <div class="modal-head"><button class="close-x" aria-label="關閉">×</button>
+      <div>${tags.join(' ')}</div><h2>${esc(p.title)}</h2>
+      <div class="meta">${esc(p.author_name||'')}・發佈 ${fmt(p.created_at)}${p.revised_at ? `・重大修改 ${fmt(p.revised_at)}` : ''}${isArchived(p) ? `・封存 ${fmt(p.archived_at)}` : ''}${range?`・${range}`:''}</div>
+    </div>
+    <div class="modal-body"><div class="md">${md(p.body) || '<p style="color:var(--ink2)">（無內文）</p>'}</div>
+      ${atts ? `<div class="attachments">${atts}</div>` : ''}
+      <div id="versions"></div>
+      <div id="readers"></div>
+    </div>
+    <div class="modal-foot">
+      ${ackHtml}
+      <span class="spacer"></span>
+      <button class="btn ghost small" onclick="window.print()">列印</button>
+      ${canEdit() ? `<button class="btn ghost small" id="editBtn">編輯</button><button class="btn ghost small" id="arcBtn">${isArchived(p) ? '取消封存' : '封存'}</button>` : ''}
+      ${isAdmin() ? `<button class="btn danger small" id="delBtn">永久刪除</button>` : ''}
+    </div>`, async root => {
+      root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openFile(p.attachments[+b.dataset.open], p));
+      root.querySelectorAll('[data-img]').forEach(async img => { try { img.src = await api.fileUrl(p.attachments[+img.dataset.img]); } catch { img.remove(); } });
+      const ab = root.querySelector('#ackBtn');
+      if(ab) ab.onclick = async () => {
+        ab.disabled = true;
+        try { await api.ack(p.id); await syncReads(); toast('已確認，謝謝！'); render(); openPost(p.id, { relog:false }); }
+        catch(e){ toast(e.message); ab.disabled = false; }
+      };
+      const eb = root.querySelector('#editBtn'); if(eb) eb.onclick = () => openEditor(p);
+      const arc = root.querySelector('#arcBtn');
+      if(arc) arc.onclick = async () => {
+        const on = !isArchived(p);
+        if(on && !confirm(`把「${p.title}」移到歷史公告？\n一般同仁將看不到這則公告，紀錄都會保留，之後可以取消封存。`)) return;
+        try { await api.archivePost(p.id, on); closeModal(); toast(on ? '已移到歷史公告' : '已取消封存'); await refresh(false); } catch(e){ toast(e.message); }
+      };
+      const db = root.querySelector('#delBtn');
+      if(db) db.onclick = async () => {
+        if(!confirm(`確定要永久刪除「${p.title}」？\n附件、閱讀與確認紀錄、修改紀錄都會一起刪除，無法復原。\n\n若只是不再使用，建議按「封存」保留紀錄。`)) return;
+        try { await api.deletePost(p); closeModal(); toast('已刪除'); refresh(false); } catch(e){ toast(e.message); }
+      };
+      if(canEdit()){ renderVersions(p); renderReaders(p); }
+  }, !relog);
+  if(relog) startView(p.id);
+}
+
+async function renderVersions(p){
+  const box = $('#versions'); if(!box) return;
+  try {
+    const vs = await api.versions(p.id);
+    if(!vs.length) return;
+    box.innerHTML = `<div class="readers"><h4>修改紀錄（${vs.length} 次）</h4>
+      ${vs.map(v => `<details class="ver"><summary>${fmt(v.created_at)}・${esc(v.edited_by_name || '—')} 修改${v.major ? ' <span class="tag rev">重大修改</span>' : ''}<small>（點開看修改前內容）</small></summary>
+        <div class="ver-body"><b>${esc(v.title)}</b><div class="md">${md(v.body)}</div>${(v.attachments||[]).length ? `<small>附件：${v.attachments.map(a=>esc(a.name)).join('、')}</small>` : ''}</div></details>`).join('')}</div>`;
+  } catch(e){ box.innerHTML = ''; }
+}
+
+async function renderReaders(p){
+  const box = $('#readers'); if(!box) return;
+  try {
+    const [reads, acts] = await Promise.all([api.readsFor(p.id), isAdmin() ? api.activity({ post_id: p.id, limit: 2000 }) : Promise.resolve([])]);
+    const byId = Object.fromEntries(reads.map(r=>[r.user_id, r]));
+    const dur = {}; acts.filter(a=>a.action==='open').forEach(a => dur[a.user_id] = (dur[a.user_id]||0) + (a.duration_sec||0));
+    const audience = st.staff.filter(s => s.active && (!p.visible_roles.length || p.visible_roles.includes(s.job_role) || ['admin','editor'].includes(s.perm)));
+    const rows = audience.map(s => ({ s, r: byId[s.user_id], st: readStatus(p, byId[s.user_id]) })).sort((a,b) => a.st.rank - b.st.rank || a.s.name.localeCompare(b.s.name,'zh-Hant'));
+    const ok = rows.filter(x => x.st.ok).length;
+    box.innerHTML = `<div class="readers"><h4>閱讀狀況 ${ok}/${audience.length} ${p.require_ack ? '已確認' : '已讀'}</h4>
+      <div class="table-wrap"><table class="rtable"><thead><tr><th>同仁</th><th>狀態</th><th>首次開啟</th><th>開啟次數</th>${isAdmin()?'<th>停留合計</th>':''}<th>確認時間</th></tr></thead><tbody>
+      ${rows.map(({s, r, st:x}) => `<tr><td>${esc(s.name)}<small>・${esc(s.job_role)}</small></td><td><span class="pill ${x.cls}">${x.label}</span></td>
+        <td>${r && r.first_opened_at ? fmt(r.first_opened_at) : '—'}</td><td>${r ? (r.open_count||0) : 0}</td>${isAdmin()?`<td>${dur[s.user_id] ? fmtDur(dur[s.user_id]) : '—'}</td>`:''}
+        <td>${r && r.acked_at ? fmt(r.acked_at) + (r.ack_method==='bulk' ? '<small>（一鍵）</small>' : '') : '—'}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="hint">「一鍵確認・未開啟」＝按了一鍵確認，但確認前沒有打開過這則公告（或沒看過修改後的版本）。</p></div>`;
+  } catch(e){ box.innerHTML = ''; }
+}
+
+/* ---------- 閱讀紀錄（管理員後台） ---------- */
+function audienceOf(s){ return livePosts().filter(p => !isExpired(p) && (!p.visible_roles.length || p.visible_roles.includes(s.job_role) || ['admin','editor'].includes(s.perm))); }
+const ACT_LABEL = { login:'開啟佈告欄', open:'開啟公告', file:'開啟附件', ack:'確認（單則）', bulk_ack:'一鍵確認' };
+
+function downloadCSV(name, rows){
+  const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type:'text/csv;charset=utf-8' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function renderRecords(){
+  if(!isAdmin()){ st.view = {type:'home'}; return render(); }
+  $('#main').innerHTML = '<div class="empty">載入中…</div>';
+  let reads, sum;
+  try { [reads, sum] = await Promise.all([api.allReads(), api.activitySummary()]); }
+  catch(e){ $('#main').innerHTML = `<div class="empty">無法載入紀錄：${esc(e.message)}<br>請確認資料庫已更新到第 4 版。</div>`; return; }
+  if(st.view.type !== 'records') return;
+  if(st.recUser) return renderRecordUser(st.recUser, reads);
+  const rmap = {}; reads.forEach(r => (rmap[r.user_id] = rmap[r.user_id] || {})[r.post_id] = r);
+  const smap = Object.fromEntries(sum.map(x => [x.user_id, x]));
+  const rows = st.staff.filter(s => s.active).map(s => {
+    const my = rmap[s.user_id] || {}, aud = audienceOf(s), x = smap[s.user_id] || {};
+    return { s, unread: aud.filter(p => !seenCurrentR(p, my[p.id])).length, noack: aud.filter(p => p.require_ack && !ackedCurrentR(p, my[p.id])).length,
+      bulk: +x.bulk_count || 0, skipped: +x.skipped_total || 0, login: x.last_login, last: x.last_activity, opens: +x.opens || 0 };
+  });
+  $('#main').innerHTML = `<div class="page-head"><div><div class="crumb">管理</div><h2>閱讀紀錄</h2></div><span class="spacer"></span><button class="btn ghost small" id="csvAll">匯出 Excel（CSV）</button></div>
+    <p class="hint" style="margin:-6px 0 14px">未讀、待確認只計算目前有效（未封存、未過期）且該同仁看得到的公告。點同仁可查看完整的開啟、停留、確認紀錄。紅色數字代表有「沒打開就按一鍵確認」的情形。</p>
+    <div class="table-wrap"><table class="staff"><thead><tr><th>同仁</th><th>未讀</th><th>待確認</th><th>開啟公告（次）</th><th>一鍵確認（次）</th><th>沒打開就確認（則）</th><th>最後登入</th><th></th></tr></thead><tbody>
+    ${rows.map(x => `<tr><td><b>${esc(x.s.name)}</b><br><small style="color:var(--ink2)">${esc(x.s.job_role)}</small></td>
+      <td>${x.unread ? `<b style="color:var(--orange-d)">${x.unread}</b>` : 0}</td><td>${x.noack ? `<b style="color:var(--blue)">${x.noack}</b>` : 0}</td>
+      <td>${x.opens}</td><td>${x.bulk}</td><td>${x.skipped ? `<b style="color:var(--red)">${x.skipped}</b>` : 0}</td>
+      <td>${x.login ? fmt(x.login) : '<small style="color:var(--ink2)">尚未登入</small>'}</td>
+      <td><button class="btn small ghost" data-u="${x.s.user_id}">查看</button></td></tr>`).join('')}
+    </tbody></table></div>`;
+  $('#main').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { st.recUser = b.dataset.u; renderRecords(); $('#main').scrollTop = 0; });
+  $('#csvAll').onclick = () => downloadCSV(`閱讀紀錄總覽_${today()}.csv`, [['姓名','職務','未讀','待確認','開啟公告次數','一鍵確認次數','沒打開就確認則數','最後登入','最後活動'],
+    ...rows.map(x => [x.s.name, x.s.job_role, x.unread, x.noack, x.opens, x.bulk, x.skipped, fmt(x.login), fmt(x.last)])]);
+}
+
+async function renderRecordUser(userId, reads){
+  const s = st.staff.find(x => x.user_id === userId); if(!s){ st.recUser = null; return renderRecords(); }
+  let acts = [];
+  try { acts = await api.activity({ user_id: userId, limit: 1000 }); } catch(e){ toast(e.message); }
+  if(st.view.type !== 'records' || st.recUser !== userId) return;
+  const my = {}; reads.filter(r => r.user_id === userId).forEach(r => my[r.post_id] = r);
+  const aud = audienceOf(s);
+  const unread = sortPosts(aud.filter(p => !seenCurrentR(p, my[p.id])));
+  const noack = sortPosts(aud.filter(p => p.require_ack && !ackedCurrentR(p, my[p.id])));
+  const bulks = acts.filter(a => a.action === 'bulk_ack');
+  const totalSec = acts.filter(a => a.action === 'open').reduce((n, a) => n + (a.duration_sec || 0), 0);
+  const actDetail = a => {
+    if(a.action === 'file') return esc(a.detail && a.detail.name || '');
+    if(a.action === 'bulk_ack'){ const d = a.detail || {}; return `共 ${d.count} 則${d.skipped_count ? `，<b style="color:var(--red)">${d.skipped_count} 則沒打開</b>` : ''}`; }
+    return '';
+  };
+  const titleList = arr => arr.length ? `<ul class="plist">${arr.map(p => `<li data-p="${p.id}">${esc(p.title)}</li>`).join('')}</ul>` : '<p class="hint">沒有</p>';
+  $('#main').innerHTML = `<div class="page-head"><div><div class="crumb"><a href="#" id="recBack">閱讀紀錄</a> › 個人紀錄</div><h2>${esc(s.name)} <small style="font-size:14px;color:var(--ink2)">${esc(s.job_role)}</small></h2></div>
+      <span class="spacer"></span><button class="btn ghost small" id="csvUser">匯出 Excel（CSV）</button></div>
+    <div class="stat-row">
+      <div class="stat"><b>${unread.length}</b><span>未讀公告</span></div>
+      <div class="stat"><b>${noack.length}</b><span>待確認公告</span></div>
+      <div class="stat"><b>${acts.filter(a=>a.action==='open').length}</b><span>開啟公告次數</span></div>
+      <div class="stat"><b>${fmtDur(totalSec) || '0 秒'}</b><span>停留合計</span></div>
+      <div class="stat ${bulks.some(b=>b.detail&&b.detail.skipped_count)?'warn':''}"><b>${bulks.length}</b><span>一鍵確認次數</span></div>
+    </div>
+    <div class="two-col">
+      <div class="card-box"><h3>尚未閱讀（${unread.length}）</h3>${titleList(unread)}</div>
+      <div class="card-box"><h3>尚未確認（${noack.length}）</h3>${titleList(noack)}</div>
+    </div>
+    ${bulks.length ? `<div class="card-box"><h3>一鍵確認紀錄</h3>${bulks.map(b => { const d = b.detail || {}; const sk = (d.posts||[]).filter(x=>x.skipped), okp = (d.posts||[]).filter(x=>!x.skipped);
+      return `<div class="bulk-rec"><div><b>${fmt(b.created_at)}</b>・一次確認 ${d.count} 則${sk.length ? `，<b style="color:var(--red)">其中 ${sk.length} 則確認前沒有打開</b>` : '，全部都有打開過'}</div>
+        ${sk.length ? `<div class="skip">⚠️ 沒打開就確認：${sk.map(x=>esc(x.title)).join('、')}</div>` : ''}
+        ${okp.length ? `<div class="hint">有打開過：${okp.map(x=>esc(x.title)).join('、')}</div>` : ''}
+        <details><summary class="hint">當時同意的聲明</summary><div class="hint">${esc(d.statement || '')}</div></details></div>`; }).join('')}</div>` : ''}
+    <div class="card-box"><h3>活動紀錄（最近 ${acts.length} 筆）</h3>
+      ${acts.length ? `<div class="table-wrap"><table class="rtable"><thead><tr><th>時間</th><th>動作</th><th>公告</th><th>停留</th><th>備註</th></tr></thead><tbody>
+      ${acts.map(a => `<tr class="${a.action==='bulk_ack' && a.detail && a.detail.skipped_count ? 'warn-row' : ''}"><td style="white-space:nowrap">${fmt(a.created_at)}</td><td>${ACT_LABEL[a.action] || a.action}</td>
+        <td>${esc(a.post_title || '')}</td><td>${a.action==='open' ? (a.duration_sec == null ? '<small>—</small>' : fmtDur(a.duration_sec) || '0 秒') : ''}</td><td>${actDetail(a)}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="hint">目前沒有紀錄</p>'}
+      <p class="hint">停留時間只計算公告畫面在前景的時間；切到其他 App 或分頁時不計入。「—」表示直接關閉瀏覽器，無法計算。</p></div>`;
+  $('#recBack').onclick = e => { e.preventDefault(); st.recUser = null; renderRecords(); };
+  $('#main').querySelectorAll('[data-p]').forEach(li => li.onclick = () => openPostAdminView(li.dataset.p));
+  $('#csvUser').onclick = () => downloadCSV(`${s.name}_閱讀紀錄_${today()}.csv`, [['時間','動作','公告','停留秒數','備註'],
+    ...acts.map(a => [fmt(a.created_at), ACT_LABEL[a.action] || a.action, a.post_title || '', a.duration_sec ?? '',
+      a.action==='file' ? (a.detail && a.detail.name) : a.action==='bulk_ack' ? `共${a.detail.count}則；沒打開就確認：${(a.detail.posts||[]).filter(x=>x.skipped).map(x=>x.title).join('、') || '無'}` : ''])]);
+}
+// 管理員在後台點公告標題時只看內容，不記成自己的閱讀
+function openPostAdminView(id){ openPost(id, { relog:false }); }
+
+/* ---------- 新增 / 編輯公告 ---------- */
+function openEditor(p){
+  const isNew = !p;
+  const v = st.view;
+  const firstG = CATS.find(c=>c.subs.length);
+  if(!firstG) return toast('請先到「分類管理」建立分類');
+  p = p ? JSON.parse(JSON.stringify(p)) : { category: v.type==='sub'?v.cat:firstG.key, subcategory: v.type==='sub'?v.sub:firstG.subs[0].key, title:'', body:'', pinned:false, important:false, require_ack:false, visible_roles:[], attachments:[], effective_date:null, expire_date:null };
+  const removed = []; let newFiles = [];
+  const catOpts = CATS.filter(c=>c.subs.length).map(c=>`<optgroup label="${esc(c.name)}">${c.subs.map(s=>`<option value="${esc(c.key)}.${esc(s.key)}" ${p.category===c.key&&p.subcategory===s.key?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
+  modal(`
+    <div class="modal-head"><button class="close-x" aria-label="關閉">×</button><h2>${isNew?'新增公告':'編輯公告'}</h2></div>
+    <form class="modal-body" id="pf">
+      <div class="form-grid">
+        <div class="field"><label>分類 *</label><select id="f_cat">${catOpts}</select></div>
+        <div class="field"><label>標題 *</label><input id="f_title" required maxlength="120" value="${esc(p.title)}"></div>
+        <div class="field full">
+          <div class="tabs"><button type="button" class="on" data-tab="edit">編輯</button><button type="button" data-tab="prev">預覽</button>
+            <span class="tools"><button type="button" class="btn ghost small" id="insTable">插入表格</button></span></div>
+          <textarea id="f_body" class="body-input" placeholder="公告內容…">${esc(p.body)}</textarea>
+          <div id="f_prev" class="preview md hidden"></div>
+          <div class="hint">排版小技巧：<b>## 小標題</b>、<b>- 項目</b>、<b>1. 步驟</b>、<b>**粗體**</b>、<b>==螢光標記==</b>；表格用「插入表格」按鈕。</div>
+        </div>
+        <div class="field"><label>生效日（選填）</label><input type="date" id="f_eff" value="${p.effective_date||''}"></div>
+        <div class="field"><label>結束日（選填，過期後自動收起）</label><input type="date" id="f_exp" value="${p.expire_date||''}"></div>
+        <div class="field full"><label>標記</label><div class="checks">
+          <label><input type="checkbox" id="f_pin" ${p.pinned?'checked':''}>置頂</label>
+          <label><input type="checkbox" id="f_imp" ${p.important?'checked':''}>重要（紅色標籤）</label>
+          <label><input type="checkbox" id="f_ack" ${p.require_ack?'checked':''}>需要同仁按「我已了解」</label></div></div>
+        ${isNew ? `<div class="field full"><div class="checks"><label><input type="checkbox" id="f_arch">直接存入歷史公告（建檔過去的公告用，一般同仁看不到）</label></div>
+            <div class="hint">建檔舊公告時，可把「生效日」填成當初公告的日期。</div></div>`
+          : `<div class="field full major-box"><div class="checks"><label><input type="checkbox" id="f_major"><b>重大修改：請同仁重新閱讀並確認</b></label></div>
+            <div class="hint">勾選後，這則公告會重新變成所有人的「未讀」；需確認的公告要再按一次「我已了解」。修改前的內容會自動保存在修改紀錄。只是修正錯字可以不勾。</div></div>`}
+        <div class="field full"><label>可見職務（都不勾 = 全員可見）</label><div class="checks" id="f_roles">
+          ${JOBS.map(j=>`<label><input type="checkbox" value="${j}" ${p.visible_roles.includes(j)?'checked':''}>${j}</label>`).join('')}</div>
+          <div class="hint warn hidden" id="sensHint">⚠️ 這個分類建議勾選可見職務，避免全員可見。</div></div>
+        <div class="field full"><label>附件（PDF、圖片、Word、Excel，單檔 50MB 以內）</label>
+          <div id="f_files"></div>
+          <input type="file" id="f_file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.doc,.docx,.xls,.xlsx">
+        </div>
+      </div>
+      <div class="err" id="f_err"></div>
+    </form>
+    <div class="modal-foot"><span class="spacer"></span><button class="btn ghost close-x" style="float:none;font-size:15px;color:var(--ink)">取消</button><button class="btn" id="f_save">${isNew?'發佈':'儲存'}</button></div>
+  `, root => {
+    const body = $('#f_body'), prev = $('#f_prev');
+    root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+      root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on', x===b));
+      const pv = b.dataset.tab === 'prev'; body.classList.toggle('hidden', pv); prev.classList.toggle('hidden', !pv);
+      if(pv) prev.innerHTML = md(body.value) || '<span style="color:var(--ink2)">（尚無內容）</span>';
+    });
+    $('#insTable').onclick = () => { const t = '\n| 項目 | 價格 | 備註 |\n|---|---|---|\n|  |  |  |\n|  |  |  |\n'; const s = body.selectionStart; body.value = body.value.slice(0,s) + t + body.value.slice(s); body.focus(); };
+    const sens = () => $('#sensHint').classList.toggle('hidden', !(findSub(...$('#f_cat').value.split('.'))||{}).sensitive || [...root.querySelectorAll('#f_roles input:checked')].length > 0);
+    $('#f_cat').onchange = sens; root.querySelectorAll('#f_roles input').forEach(i=>i.onchange = sens); sens();
+    const drawFiles = () => {
+      $('#f_files').innerHTML = p.attachments.map((a,i)=>`<div class="file-row">📎 <span>${esc(a.name)}</span><button type="button" class="btn danger small" data-rm="${i}">移除</button></div>`).join('')
+        + newFiles.map((f,i)=>`<div class="file-row">⬆️ <span>${esc(f.name)}（待上傳・${sizeStr(f.size)}）</span><button type="button" class="btn danger small" data-rmn="${i}">移除</button></div>`).join('');
+      root.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { removed.push(p.attachments.splice(+b.dataset.rm,1)[0]); drawFiles(); });
+      root.querySelectorAll('[data-rmn]').forEach(b => b.onclick = () => { newFiles.splice(+b.dataset.rmn,1); drawFiles(); });
+    };
+    drawFiles();
+    $('#f_file').onchange = e => {
+      const big = [...e.target.files].filter(f=>f.size > 50*1048576);
+      if(big.length) toast(`檔案超過 50MB：${big.map(f=>f.name).join('、')}`);
+      newFiles.push(...[...e.target.files].filter(f=>f.size <= 50*1048576)); e.target.value = ''; drawFiles();
+    };
+    $('#f_save').onclick = async () => {
+      const title = $('#f_title').value.trim();
+      if(!title){ $('#f_err').textContent = '請填寫標題'; return; }
+      const eff = $('#f_eff').value || null, exp = $('#f_exp').value || null;
+      if(eff && exp && exp < eff){ $('#f_err').textContent = '結束日不能早於生效日'; return; }
+      const btn = $('#f_save'); btn.disabled = true; btn.textContent = newFiles.length ? '上傳中…' : '儲存中…';
+      try {
+        const [category, subcategory] = $('#f_cat').value.split('.');
+        const uploaded = [];
+        for(const f of newFiles) uploaded.push(await api.upload(f, category));
+        const saved = await api.savePost({
+          id: p.id, category, subcategory, title, body: $('#f_body').value,
+          pinned: $('#f_pin').checked, important: $('#f_imp').checked, require_ack: $('#f_ack').checked,
+          visible_roles: [...root.querySelectorAll('#f_roles input:checked')].map(i=>i.value),
+          attachments: [...p.attachments, ...uploaded], effective_date: eff, expire_date: exp,
+          author_name: isNew ? st.me.name : (p.author_name || st.me.name),   // 編輯時保留原發佈人
+          revised_at: !isNew && $('#f_major').checked ? new Date().toISOString() : (p.revised_at || null),  // 實際時間由伺服器決定
+          archived_at: isNew ? ($('#f_arch').checked ? new Date().toISOString() : null) : (p.archived_at || null),
+        });
+        await api.removeFiles(removed.map(a=>a.path).filter(Boolean)).catch(()=>{});
+        closeModal(); toast(isNew ? '已發佈' : '已儲存');
+        await refresh(false);
+        if(saved && saved.id) openPost(saved.id);
+      } catch(e){ $('#f_err').textContent = '儲存失敗：' + e.message; btn.disabled = false; btn.textContent = isNew?'發佈':'儲存'; }
+    };
+  });
+}
+
+/* ---------- 人員管理（管理員） ---------- */
+const genPw = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let p = ''; const r = new Uint32Array(8); crypto.getRandomValues(r); r.forEach(n => p += c[n % c.length]); return p; };
+function showCred(title, email, pw, note){
+  modal(`<div class="modal-head"><button class="close-x" aria-label="關閉">×</button><h2>${esc(title)}</h2></div>
+    <div class="modal-body"><div class="cred">帳號：<code>${esc(email)}</code><br>密碼：<code>${esc(pw)}</code></div>
+      <p class="hint" style="margin-top:12px">${note}</p></div>
+    <div class="modal-foot"><span class="spacer"></span><button class="btn ghost" id="copyCred">複製帳號密碼</button><button class="btn" id="credDone">完成</button></div>`, () => {
+    $('#credDone').onclick = closeModal;
+    $('#copyCred').onclick = async () => {
+      const txt = `新竹初日內部電子佈告欄\n網址：${location.href.split('#')[0]}\n帳號：${email}\n密碼：${pw}\n第一次登入後請按右上角名字 →「修改密碼」`;
+      try { await navigator.clipboard.writeText(txt); toast('已複製，可以直接貼給同仁'); } catch { toast('無法自動複製，請手動選取'); }
+    };
+  });
+}
+
+async function renderStaff(){
+  if(!isAdmin()){ st.view = {type:'home'}; return render(); }
+  const opt = (arr, cur, label = x=>x) => arr.map(x=>`<option value="${x}" ${x===cur?'selected':''}>${label(x)}</option>`).join('');
+  const rows = st.staff.map(s=>`<tr style="${s.active?'':'opacity:.5'}">
+    <td><b>${esc(s.name)}</b><br><small style="color:var(--ink2)">${esc(s.email)}</small></td>
+    <td><select data-u="${s.user_id}" data-k="job_role">${opt(JOBS, s.job_role)}</select></td>
+    <td><select data-u="${s.user_id}" data-k="perm" ${s.user_id===st.me.user_id?'disabled':''}>${opt(Object.keys(PERMS), s.perm, k=>PERMS[k])}</select></td>
+    <td style="white-space:nowrap">${s.user_id===st.me.user_id ? '<small>（本人，改密碼請按右上角名字）</small>' : `<button class="btn small ghost" data-reset="${s.user_id}">重設密碼</button> <button class="btn small ${s.active?'danger':'ghost'}" data-toggle="${s.user_id}">${s.active?'停用':'恢復'}</button>`}</td></tr>`).join('');
+  $('#main').innerHTML = `
+    <div class="page-head"><div><div class="crumb">管理</div><h2>人員管理</h2></div></div>
+    <div class="card-box"><h3>新增同仁帳號</h3>
+      <div class="inline-form">
+        <div class="field"><label>帳號（Email 格式）</label><input id="s_email" type="email" placeholder="name@cofit.me" autocomplete="off"></div>
+        <div class="field"><label>姓名</label><input id="s_name" autocomplete="off"></div>
+        <div class="field"><label>職務</label><select id="s_job">${opt(JOBS,'櫃台客服')}</select></div>
+        <div class="field"><label>權限</label><select id="s_perm">${opt(Object.keys(PERMS),'viewer',k=>PERMS[k])}</select></div>
+        <div class="field"><label>初始密碼（至少 8 碼）</label><div class="pw-wrap"><input id="s_pw" autocomplete="new-password"><button class="btn ghost small" id="s_gen" type="button" title="自動產生">產生</button></div></div>
+        <button class="btn" id="s_add">建立</button>
+      </div>
+      <div class="hint">直接在這裡建立帳號，不用進 Supabase 後台。帳號要是 Email 的格式，但不一定要是真的信箱（例如 lin@churi.tw），系統不會寄信。<br>看板系統已經有帳號的同仁，填同一個 Email 即可直接加入，原本的密碼不變（密碼欄可空白）。離職同仁請按「停用」。</div>
+    </div>
+    <div class="table-wrap"><table class="staff"><thead><tr><th>同仁</th><th>職務</th><th>權限</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  $('#s_gen').onclick = () => { $('#s_pw').value = genPw(); };
+  $('#s_add').onclick = async () => {
+    const email = $('#s_email').value.trim().toLowerCase(), name = $('#s_name').value.trim(), pw = $('#s_pw').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('帳號要是 Email 格式，例如 name@cofit.me');
+    if(!name) return toast('請填姓名');
+    if(pw && pw.length < 8) return toast('密碼至少 8 碼');
+    const btn = $('#s_add'); btn.disabled = true;
+    try {
+      const r = await api.createStaff(email, pw, name, $('#s_job').value, $('#s_perm').value);
+      st.staff = await api.staff(); render();
+      if(r === 'created') showCred(`已建立 ${name} 的帳號`, email, pw, '請把帳號密碼交給同仁，並提醒他第一次登入後按右上角名字 →「修改密碼」。這個視窗關掉後就看不到密碼了。');
+      else toast(`${name} 已有帳號，已加入佈告欄（密碼不變）`);
+    } catch(e){ toast(e.message); btn.disabled = false; }
+  };
+  $('#main').querySelectorAll('select[data-u]').forEach(sel => sel.onchange = async () => {
+    try { await api.updateStaff(sel.dataset.u, { [sel.dataset.k]: sel.value }); toast('已更新'); st.staff = await api.staff(); }
+    catch(e){ toast(e.message); }
+  });
+  $('#main').querySelectorAll('[data-reset]').forEach(b => b.onclick = async () => {
+    const s = st.staff.find(x=>x.user_id===b.dataset.reset);
+    if(!confirm(`要幫 ${s.name} 重設密碼嗎？\n系統會產生一組新密碼，舊密碼立即失效。\n（看板系統的密碼也會一起變更）`)) return;
+    const pw = genPw();
+    try { await api.resetPassword(s.user_id, pw); showCred(`已重設 ${s.name} 的密碼`, s.email, pw, '請把新密碼交給同仁，並提醒他登入後自行修改。'); }
+    catch(e){ toast(e.message); }
+  });
+  $('#main').querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    const s = st.staff.find(x=>x.user_id===b.dataset.toggle);
+    if(s.active && !confirm(`停用 ${s.name}？停用後無法登入佈告欄。`)) return;
+    try { await api.updateStaff(s.user_id, { active: !s.active }); st.staff = await api.staff(); render(); } catch(e){ toast(e.message); }
+  });
+}
+
+/* ---------- 分類管理（管理員） ---------- */
+const plainRow = c => ({ key:c.key, parent:c.parent ?? null, name:c.name, sort:c.sort, kind:c.kind || 'list', sensitive:!!c.sensitive });
+function allRows(){ const r = []; CATS.forEach(g => { r.push(plainRow(g)); g.subs.forEach(s => r.push(plainRow(s))); }); return r; }
+async function reloadCats(){ buildCats(await api.categories()); render(); }
+async function catOp(fn, okMsg){ try { await fn(); if(okMsg) toast(okMsg); await reloadCats(); } catch(e){ toast(e.message); } }
+
+function renderCats(){
+  if(!isAdmin()){ st.view = {type:'home'}; return render(); }
+  const count = (c, s) => st.posts.filter(p => p.category===c && (s == null || p.subcategory===s)).length;
+  const kindOpts = k => `<option value="list" ${k!=='files'?'selected':''}>一般公告</option><option value="files" ${k==='files'?'selected':''}>檔案查詢（PDF 牆）</option>`;
+  let h = `<div class="page-head"><div><div class="crumb">管理</div><h2>分類管理</h2></div></div>
+    <p class="hint" style="margin:-6px 0 14px">改名稱後點旁邊空白處就會自動儲存。「檔案查詢」類型會把附件排成檔案牆方便翻找（像保健品 PDF）。「提醒限定職務」會在發公告時提醒勾選可見職務（像獎金）。還有公告的分頁不能刪除，請先刪除公告或把公告改到其他分頁。</p>`;
+  CATS.forEach((g, gi) => {
+    h += `<div class="card-box"><div class="group-head">
+      <input type="text" value="${esc(g.name)}" data-rename="${esc(g.key)}" maxlength="30" aria-label="群組名稱">
+      <button class="icon-btn" data-move="${esc(g.key)}" data-dir="-1" ${gi===0?'disabled':''} title="上移">↑</button>
+      <button class="icon-btn" data-move="${esc(g.key)}" data-dir="1" ${gi===CATS.length-1?'disabled':''} title="下移">↓</button>
+      <button class="btn danger small" data-del="${esc(g.key)}">刪除群組</button></div>`;
+    g.subs.forEach((s, si) => {
+      h += `<div class="cat-row">
+        <input type="text" value="${esc(s.name)}" data-rename="${esc(s.key)}" maxlength="30" aria-label="分頁名稱">
+        <select data-kind="${esc(s.key)}">${kindOpts(s.kind)}</select>
+        <label class="checks"><label><input type="checkbox" data-sens="${esc(s.key)}" ${s.sensitive?'checked':''}>提醒限定職務</label></label>
+        <span class="n">${count(g.key, s.key)} 則公告</span>
+        <button class="icon-btn" data-move="${esc(s.key)}" data-dir="-1" ${si===0?'disabled':''} title="上移">↑</button>
+        <button class="icon-btn" data-move="${esc(s.key)}" data-dir="1" ${si===g.subs.length-1?'disabled':''} title="下移">↓</button>
+        <button class="btn danger small" data-del="${esc(s.key)}">刪除</button></div>`;
+    });
+    h += `<div class="add-row"><input type="text" placeholder="新增分頁名稱" data-newsub="${esc(g.key)}" maxlength="30"><select data-newkind="${esc(g.key)}">${kindOpts('list')}</select><button class="btn small" data-addsub="${esc(g.key)}">＋ 新增分頁</button></div></div>`;
+  });
+  h += `<div class="card-box"><h3>新增群組</h3><div class="add-row"><input type="text" id="newGroup" placeholder="例如：行政公告" maxlength="30"><button class="btn small" id="addGroup">＋ 新增群組</button></div></div>`;
+  $('#main').innerHTML = h;
+
+  const rows = allRows(); const rowOf = k => rows.find(r => r.key === k);
+  $('#main').querySelectorAll('[data-rename]').forEach(inp => inp.onchange = () => {
+    const name = inp.value.trim(); const r = rowOf(inp.dataset.rename);
+    if(!name){ inp.value = r.name; return toast('名稱不能空白'); }
+    catOp(() => api.saveCategory({ ...r, name }), '已更名');
+  });
+  $('#main').querySelectorAll('[data-kind]').forEach(sel => sel.onchange = () => catOp(() => api.saveCategory({ ...rowOf(sel.dataset.kind), kind: sel.value }), '已更新'));
+  $('#main').querySelectorAll('[data-sens]').forEach(cb => cb.onchange = () => catOp(() => api.saveCategory({ ...rowOf(cb.dataset.sens), sensitive: cb.checked }), '已更新'));
+  $('#main').querySelectorAll('[data-move]').forEach(b => b.onclick = () => {
+    const r = rowOf(b.dataset.move);
+    const sibs = rows.filter(x => x.parent === r.parent).sort((a,c) => a.sort - c.sort);
+    const i = sibs.findIndex(x => x.key === r.key), j = i + (+b.dataset.dir);
+    if(j < 0 || j >= sibs.length) return;
+    [sibs[i], sibs[j]] = [sibs[j], sibs[i]];
+    catOp(async () => { for(let k = 0; k < sibs.length; k++) if(sibs[k].sort !== k + 1) await api.saveCategory({ ...sibs[k], sort: k + 1 }); });
+  });
+  $('#main').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const r = rowOf(b.dataset.del);
+    if(!r.parent){
+      const n = count(r.key), subs = rows.filter(x => x.parent === r.key);
+      if(n) return alert(`「${r.name}」底下還有 ${n} 則公告，請先刪除這些公告或改到其他分頁。`);
+      if(!confirm(`刪除群組「${r.name}」？${subs.length ? `\n底下的 ${subs.length} 個分頁（${subs.map(x=>x.name).join('、')}）也會一起刪除。` : ''}`)) return;
+    } else {
+      const n = count(r.parent, r.key);
+      if(n) return alert(`「${r.name}」還有 ${n} 則公告，請先刪除這些公告或改到其他分頁。`);
+      if(!confirm(`刪除分頁「${r.name}」？`)) return;
+    }
+    catOp(() => api.deleteCategory(r.key), '已刪除');
+  });
+  $('#main').querySelectorAll('[data-addsub]').forEach(b => b.onclick = () => {
+    const g = b.dataset.addsub;
+    const inp = $('#main').querySelector(`[data-newsub="${g}"]`), kind = $('#main').querySelector(`[data-newkind="${g}"]`).value;
+    const name = inp.value.trim(); if(!name) return toast('請輸入分頁名稱');
+    const sort = Math.max(0, ...rows.filter(x => x.parent === g).map(x => x.sort)) + 1;
+    collapsed.delete(g); saveCollapsed();
+    catOp(() => api.saveCategory({ key:newKey(), parent:g, name, sort, kind, sensitive:false }), '已新增分頁');
+  });
+  $('#addGroup').onclick = () => {
+    const name = $('#newGroup').value.trim(); if(!name) return toast('請輸入群組名稱');
+    const sort = Math.max(0, ...rows.filter(x => !x.parent).map(x => x.sort)) + 1;
+    catOp(() => api.saveCategory({ key:newKey(), parent:null, name, sort, kind:'list', sensitive:false }), '已新增群組，接著在群組裡新增分頁');
+  };
+}
+
+/* ---------- 改進建議 ---------- */
+function fbCard(f, admin){
+  const who = `<b style="color:var(--ink)">${esc(f.author_name || '（姓名未設定）')}</b>`;
+  return `<div class="fb">
+    <div class="top"><span class="tag st-${f.status}">${FB_STATUS[f.status]}</span><span class="tag cat">${esc(f.type)}</span><span>${who}・${fmt(f.created_at)}</span></div>
+    <div class="content">${esc(f.content)}</div>
+    ${!admin && f.reply ? `<div class="reply"><b>主管回覆</b>${esc(f.reply)}</div>` : ''}
+    ${!admin && !f.reply ? `<div class="hint">尚未回覆</div>` : ''}
+    ${admin ? `<div class="admin-tools">
+      <select data-fst="${f.id}" aria-label="處理狀態">${Object.entries(FB_STATUS).map(([k,v])=>`<option value="${k}" ${f.status===k?'selected':''}>${v}</option>`).join('')}</select>
+      <textarea data-frep="${f.id}" placeholder="回覆（同仁可在自己的建議下看到）">${esc(f.reply||'')}</textarea>
+      <button class="btn small ghost" data-fsave="${f.id}">儲存回覆</button></div>` : ''}
+  </div>`;
+}
+
+function renderFeedback(){
+  const admin = isAdmin();
+  let h = `<div class="page-head"><div><div class="crumb">有什麼需要改進的事情，都可以寫在這裡</div><h2>改進建議</h2></div></div>
+    <div class="card-box"><h3>寫下需要改進的事情</h3>
+      <div class="form-grid">
+        <div class="field"><label>類型</label><select id="fb_type">${FB_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
+        <div class="field"><label>填寫人</label><input value="${esc(st.me.name)}（${esc(st.me.job_role)}）" disabled></div>
+        <div class="field full"><label>內容</label><textarea id="fb_content" rows="4" maxlength="2000" placeholder="遇到什麼狀況？你覺得可以怎麼改？"></textarea>
+          <div class="hint">建議會以你的姓名送出，只有管理員看得到。主管回覆後，你可以在下方「我送出的建議」看到。</div></div>
+      </div>
+      <button class="btn" id="fb_send">送出建議</button>
+    </div>`;
+  if(admin){
+    const F = { open:['未完成', f=>f.status!=='done'], new:['待處理', f=>f.status==='new'], doing:['處理中', f=>f.status==='doing'], done:['已完成', f=>f.status==='done'], all:['全部', ()=>true] };
+    const list = st.feedback.filter(F[st.fbFilter][1]).filter(f => !st.q || (f.content+' '+f.type+' '+(f.author_name||'')).toLowerCase().includes(st.q.toLowerCase()));
+    h += `<h3 style="margin:22px 0 10px;font-size:16px">同仁的建議（只有管理員看得到）</h3>
+      <div class="filters">${Object.entries(F).map(([k,[n,fn]])=>`<button class="chip ${st.fbFilter===k?'on':''}" data-fbf="${k}">${n}（${st.feedback.filter(fn).length}）</button>`).join('')}</div>
+      ${list.length ? `<div class="list">${list.map(f=>fbCard(f,true)).join('')}</div>` : '<div class="empty">這裡沒有建議</div>'}`;
+  } else {
+    const mine = st.feedback.filter(f => f.user_id === st.me.user_id);
+    h += `<h3 style="margin:22px 0 10px;font-size:16px">我送出的建議</h3>
+      ${mine.length ? `<div class="list">${mine.map(f=>fbCard(f,false)).join('')}</div>` : '<div class="empty">還沒有送出過建議</div>'}`;
+  }
+  $('#main').innerHTML = h;
+
+  $('#fb_send').onclick = async () => {
+    const content = $('#fb_content').value.trim();
+    if(content.length < 5) return toast('請多寫一點內容（至少 5 個字）');
+    const btn = $('#fb_send'); btn.disabled = true;
+    try {
+      await api.addFeedback({ type: $('#fb_type').value, content });
+      toast('已送出，謝謝你的建議！');
+      st.feedback = await api.feedback(); render();
+    } catch(e){ toast('送出失敗：' + e.message); btn.disabled = false; }
+  };
+  $('#main').querySelectorAll('[data-fbf]').forEach(b => b.onclick = () => { st.fbFilter = b.dataset.fbf; render(); });
+  $('#main').querySelectorAll('[data-fst]').forEach(sel => sel.onchange = async () => {
+    try { await api.updateFeedback(sel.dataset.fst, { status: sel.value }); st.feedback = await api.feedback(); toast('狀態已更新'); render(); } catch(e){ toast(e.message); }
+  });
+  $('#main').querySelectorAll('[data-fsave]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.fsave, reply = $('#main').querySelector(`[data-frep="${id}"]`).value.trim();
+    const f = st.feedback.find(x => x.id === id);
+    const patch = { reply: reply || null }; if(reply && f.status === 'new') patch.status = 'doing';
+    try { await api.updateFeedback(id, patch); st.feedback = await api.feedback(); toast('回覆已儲存'); render(); } catch(e){ toast(e.message); }
+  });
+}
+
+/* ---------- 上方列事件 ---------- */
+$('#newBtn').onclick = () => openEditor(null);
+$('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
+$('#main').addEventListener('click', () => $('#nav').classList.remove('open'));
+let qTimer; $('#q').oninput = e => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value.trim(); render(); }, 200); };
+$('#userChip').onclick = e => { if(e.target.closest('.dropdown')) return; $('#userMenu').classList.toggle('hidden'); };
+document.addEventListener('click', e => { if(!e.target.closest('#userChip')) $('#userMenu').classList.add('hidden'); });
+$('#logoutBtn').onclick = async () => { await api.signOut(); st.me = null; showLogin(); };
+$('#pwBtn').onclick = () => {
+  if(DEMO) return toast('示範模式無法修改密碼');
+  modal(`<div class="modal-head"><button class="close-x">×</button><h2>修改密碼</h2></div>
+    <div class="modal-body"><div class="field"><label>新密碼（至少 8 碼）</label><input type="password" id="np1" autocomplete="new-password"></div>
+    <div class="field"><label>再輸入一次</label><input type="password" id="np2" autocomplete="new-password"></div><div class="err" id="npErr"></div></div>
+    <div class="modal-foot"><span class="spacer"></span><button class="btn" id="npSave">儲存</button></div>`, () => {
+    $('#npSave').onclick = async () => {
+      const a = $('#np1').value, b = $('#np2').value;
+      if(a.length < 8) return $('#npErr').textContent = '密碼至少 8 碼';
+      if(a !== b) return $('#npErr').textContent = '兩次輸入不一致';
+      try { await api.changePw(a); closeModal(); toast('密碼已更新'); } catch(e){ $('#npErr').textContent = e.message; }
+    };
+  });
+};
+$('#demoSwitch').onchange = async e => { await api.signIn(e.target.value); st.view = {type:'home'}; await enter(); };
+
+boot();
+</script>
+</body>
+</html>
