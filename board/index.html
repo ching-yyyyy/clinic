@@ -265,6 +265,13 @@ table.staff select{padding:4px 6px;border:1px solid var(--line);border-radius:7p
   .overlay{padding:12px 8px}
   .hide-m{display:none}
 }
+/* ---------- 初診輪派板（嵌入） ---------- */
+#rotWrap{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#rotWrap .rot-bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink2)}
+#rotWrap .rot-bar b{color:var(--ink);font-size:15px}
+#rotWrap .rot-bar a{margin-left:auto;color:var(--orange-d);text-decoration:none}
+#rotWrap iframe{flex:1;width:100%;border:0;background:#fff}
+#rotWrap .rot-empty{padding:40px 28px;color:var(--ink2)}
 @media print{ header,nav,.demo-bar,.modal-foot,.filters{display:none!important} main{overflow:visible} }
 </style>
 </head>
@@ -273,8 +280,8 @@ table.staff select{padding:4px 6px;border:1px solid var(--line);border-radius:7p
 <!-- ================= 登入畫面 ================= -->
 <section id="login" class="hidden">
   <form class="login-card" id="loginForm">
-    <div class="brand"><svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="27" rx="3" fill="#B8692A"/><rect x="5" y="8" width="30" height="21" rx="1.5" fill="#F3C892"/><rect x="8" y="11" width="11" height="9" rx="1" fill="#fff" transform="rotate(-4 13 15)"/><rect x="21" y="12" width="11" height="13" rx="1" fill="#FFF6D6" transform="rotate(3 26 18)"/><line x1="10" y1="15" x2="17" y2="14.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="10" y1="17.5" x2="16" y2="17" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="17" x2="30" y2="17.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="20" x2="29" y2="20.4" stroke="#E7D6C4" stroke-width="1.2"/><circle cx="13.5" cy="11.5" r="1.8" fill="#F07C1E"/><circle cx="26.5" cy="12.5" r="1.8" fill="#D64545"/><rect x="9" y="32" width="3" height="5" fill="#8E4F1D"/><rect x="28" y="32" width="3" height="5" fill="#8E4F1D"/></svg><h1>新竹初日內部電子佈告欄</h1></div>
-    <p class="sub">請使用診所帳號登入（與看板系統相同）</p>
+    <div class="brand"><svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="27" rx="3" fill="#B8692A"/><rect x="5" y="8" width="30" height="21" rx="1.5" fill="#F3C892"/><rect x="8" y="11" width="11" height="9" rx="1" fill="#fff" transform="rotate(-4 13 15)"/><rect x="21" y="12" width="11" height="13" rx="1" fill="#FFF6D6" transform="rotate(3 26 18)"/><line x1="10" y1="15" x2="17" y2="14.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="10" y1="17.5" x2="16" y2="17" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="17" x2="30" y2="17.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="20" x2="29" y2="20.4" stroke="#E7D6C4" stroke-width="1.2"/><circle cx="13.5" cy="11.5" r="1.8" fill="#F07C1E"/><circle cx="26.5" cy="12.5" r="1.8" fill="#D64545"/><rect x="9" y="32" width="3" height="5" fill="#8E4F1D"/><rect x="28" y="32" width="3" height="5" fill="#8E4F1D"/></svg><h1 class="site-name">新竹初日內部電子佈告欄</h1></div>
+    <p class="sub" id="loginSub">請使用診所帳號登入（與看板系統相同）</p>
     <div class="field" id="emailField"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" required></div>
     <div class="field" id="pwField"><label>密碼</label><input id="loginPw" type="password" autocomplete="current-password" required></div>
     <div class="field hidden" id="demoUserField"><label>示範模式：選擇要模擬的同仁</label><select id="demoUser"></select></div>
@@ -289,7 +296,7 @@ table.staff select{padding:4px 6px;border:1px solid var(--line);border-radius:7p
   <div class="demo-bar hidden" id="demoBar">示範模式・資料不會保存　|　切換身分：<select id="demoSwitch"></select></div>
   <header>
     <button class="menu-btn" id="menuBtn" aria-label="選單">☰</button>
-    <div class="brand"><svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="27" rx="3" fill="#B8692A"/><rect x="5" y="8" width="30" height="21" rx="1.5" fill="#F3C892"/><rect x="8" y="11" width="11" height="9" rx="1" fill="#fff" transform="rotate(-4 13 15)"/><rect x="21" y="12" width="11" height="13" rx="1" fill="#FFF6D6" transform="rotate(3 26 18)"/><line x1="10" y1="15" x2="17" y2="14.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="10" y1="17.5" x2="16" y2="17" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="17" x2="30" y2="17.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="20" x2="29" y2="20.4" stroke="#E7D6C4" stroke-width="1.2"/><circle cx="13.5" cy="11.5" r="1.8" fill="#F07C1E"/><circle cx="26.5" cy="12.5" r="1.8" fill="#D64545"/><rect x="9" y="32" width="3" height="5" fill="#8E4F1D"/><rect x="28" y="32" width="3" height="5" fill="#8E4F1D"/></svg><h1>新竹初日內部電子佈告欄</h1></div>
+    <div class="brand"><svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="27" rx="3" fill="#B8692A"/><rect x="5" y="8" width="30" height="21" rx="1.5" fill="#F3C892"/><rect x="8" y="11" width="11" height="9" rx="1" fill="#fff" transform="rotate(-4 13 15)"/><rect x="21" y="12" width="11" height="13" rx="1" fill="#FFF6D6" transform="rotate(3 26 18)"/><line x1="10" y1="15" x2="17" y2="14.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="10" y1="17.5" x2="16" y2="17" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="17" x2="30" y2="17.5" stroke="#E7D6C4" stroke-width="1.2"/><line x1="23" y1="20" x2="29" y2="20.4" stroke="#E7D6C4" stroke-width="1.2"/><circle cx="13.5" cy="11.5" r="1.8" fill="#F07C1E"/><circle cx="26.5" cy="12.5" r="1.8" fill="#D64545"/><rect x="9" y="32" width="3" height="5" fill="#8E4F1D"/><rect x="28" y="32" width="3" height="5" fill="#8E4F1D"/></svg><h1 class="site-name">新竹初日內部電子佈告欄</h1></div>
     <div class="search"><input id="q" type="search" placeholder="搜尋公告標題、內容、附件名稱…"></div>
     <div class="spacer hide-m"></div>
     <button class="btn small" id="newBtn">＋ 新增公告</button>
@@ -305,6 +312,7 @@ table.staff select{padding:4px 6px;border:1px solid var(--line);border-radius:7p
   <div class="body">
     <nav id="nav"></nav>
     <main id="main"></main>
+    <div id="rotWrap" class="hidden"></div>
   </div>
 </section>
 
@@ -317,6 +325,12 @@ table.staff select{padding:4px 6px;border:1px solid var(--line);border-radius:7p
    - anon key 是公開金鑰，放在網頁裡是正常的；資料安全由資料庫的 RLS 權限保護
    - 千萬不要把 service_role key 放進來
    ===================================================================== */
+/* 院所名稱：會顯示在瀏覽器分頁、登入畫面、左上角，以及給同仁的帳號密碼文字 */
+const SITE_NAME = '新竹初日內部電子佈告欄';
+const LOGIN_HINT = '請使用診所帳號登入（與看板系統相同）';
+/* 初診輪派板的網址（部署到 Cloudflare 後填入，例如 https://chuzhen-rotation.xxx.workers.dev）
+   留空 = 側邊選單仍會出現，但畫面只顯示「尚未設定」的提示 */
+const ROTATION_URL = 'https://chuzhen-rotation.chuzhen-rotation.workers.dev';
 const SUPABASE_URL = 'https://adsshdsenidszzprdajx.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_tMZH3yrv1d63xUsZjdtSSw_JIFdgOqY';
 
@@ -470,6 +484,10 @@ async function makeSupabaseApi(){
     subscribeFeedback(cb){ sb.channel('bb-feedback').on('postgres_changes', { event:'INSERT', schema:'public', table:'bb_feedback' }, cb).subscribe(); },
     async categories(){ return chk(await sb.from('bb_categories').select('*')); },
     async saveCategory(row){ chk(await sb.from('bb_categories').upsert(row, { onConflict:'key' })); },
+    async seedCategories(rows){   // 先建群組再建分頁（分頁需要上層群組存在）
+      chk(await sb.from('bb_categories').upsert(rows.filter(r=>!r.parent), { onConflict:'key', ignoreDuplicates:true }));
+      chk(await sb.from('bb_categories').upsert(rows.filter(r=>r.parent), { onConflict:'key', ignoreDuplicates:true }));
+    },
     async deleteCategory(key){ chk(await sb.from('bb_categories').delete().eq('key', key)); },
     async feedback(){ return chk(await sb.from('bb_feedback').select('*').order('created_at', { ascending:false })); },
     async addFeedback({ type, content }){
@@ -611,6 +629,7 @@ function makeDemoApi(){
     subscribe(cb){ listeners.push(cb); },
     subscribeFeedback(cb){ fbListeners.push(cb); },
     async categories(){ return clone(cats); },
+    async seedCategories(rows){ rows.forEach(r => { if(!cats.find(c=>c.key===r.key)) cats.push({ ...r }); }); },
     async saveCategory(row){ if(me.perm!=='admin') throw new Error('只有管理員可以管理分類'); const i = cats.findIndex(c=>c.key===row.key); if(i>=0) cats[i] = { ...cats[i], ...row }; else cats.push({ ...row }); },
     async deleteCategory(key){ if(me.perm!=='admin') throw new Error('只有管理員可以管理分類'); for(let i=cats.length-1;i>=0;i--) if(cats[i].key===key || cats[i].parent===key) cats.splice(i,1); },
     async feedback(){ return clone(fb.filter(f => me.perm==='admin' || f.user_id===me.user_id).sort((a,b)=>b.created_at.localeCompare(a.created_at))); },
@@ -655,6 +674,7 @@ const needsAck = p => p.require_ack && !ackedCurrent(p);
 const fmtDur = sec => { sec = Math.round(sec || 0); if(!sec) return ''; const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), x = sec%60; return (h ? h+' 小時 ' : '') + (m ? m+' 分 ' : '') + (h ? '' : x+' 秒'); };
 
 async function boot(){
+  document.title = SITE_NAME; document.querySelectorAll('.site-name').forEach(h => h.textContent = SITE_NAME); $('#loginSub').textContent = LOGIN_HINT;
   try { api = DEMO ? makeDemoApi() : await makeSupabaseApi(); }
   catch(e){ document.body.innerHTML = `<div style="padding:40px;font-family:sans-serif">無法連線到伺服器：${esc(e.message)}<br>請確認網路後重新整理。</div>`; return; }
   if(DEMO){
@@ -716,7 +736,13 @@ async function enter(){
 
 async function refresh(full = true){
   const [posts, reads, cats, fb] = await Promise.all([api.posts(), api.myReads(), api.categories().catch(()=>null), api.feedback().catch(()=>[])]);
-  buildCats(cats && cats.length ? cats : DEFAULT_CATS);
+  if(cats && cats.length) buildCats(cats);
+  else if(cats && isAdmin()){
+    // 資料庫沒有分類（例如新院所第一次使用）：由管理員自動建立預設分類，之後才能編輯
+    try { await api.seedCategories(DEFAULT_CATS); buildCats(await api.categories()); }
+    catch(e){ buildCats(DEFAULT_CATS); toast('無法建立分類：' + e.message); }
+  }
+  else buildCats(DEFAULT_CATS);
   st.feedback = fb;
   st.posts = posts; st.reads = Object.fromEntries(reads.map(r=>[r.post_id, r]));
   if(full || canEdit()) st.staff = await api.staff().catch(()=>[]);
@@ -734,6 +760,7 @@ function renderNav(){
   h += item('✅ 待我確認', {type:'ack'}, ackN ? `<span class="count">${ackN}</span>` : '');
   const fbN = isAdmin() ? st.feedback.filter(f=>f.status==='new').length : 0;
   h += item('💡 改進建議', {type:'feedback'}, fbN ? `<span class="count">${fbN}</span>` : '');
+  h += item('🩺 初診輪派板', {type:'rotation'});
   CATS.forEach(c => {
     const closed = collapsed.has(c.key) && !(v.type==='sub' && v.cat===c.key);
     const n = live.filter(p=>p.category===c.key && c.subs.some(s=>s.key===p.subcategory) && isUnread(p)).length;
@@ -849,6 +876,10 @@ function renderHistory(){
 function render(){
   renderNav();
   const v = st.view;
+  const rot = v.type === 'rotation';
+  $('#main').classList.toggle('hidden', rot);
+  $('#rotWrap').classList.toggle('hidden', !rot);
+  if(rot) return renderRotation();
   if(v.type === 'home') renderList('最新公告', `你好，${st.me.name}`, livePosts(), { alert:true });
   else if(v.type === 'ack') renderList('待我確認', '需要閱讀後按「我已了解」', livePosts().filter(needsAck), { empty:'🎉 全部都確認完了', bulk:true });
   else if(v.type === 'sub' && !findSub(v.cat, v.sub)){ st.view = {type:'home'}; return render(); }
@@ -860,6 +891,21 @@ function render(){
   else if(v.type === 'staff') renderStaff();
   else if(v.type === 'cats') renderCats();
   else if(v.type === 'feedback') renderFeedback();
+}
+
+/* ---------- 初診輪派板（嵌入另一個網站） ----------
+   iframe 只建立一次，切到別頁只是藏起來，回來時畫面和輸入的內容都還在。
+   輪派板的資料和密碼都在它自己的網站，佈告欄不會讀取或保存。 */
+function renderRotation(){
+  const w = $('#rotWrap');
+  if(w.dataset.ready) return;
+  if(!ROTATION_URL){
+    w.innerHTML = `<div class="rot-empty"><h2 style="color:var(--ink)">🩺 初診輪派板</h2><p>還沒設定輪派板的網址。請管理員在程式最上面的設定區把 <code>ROTATION_URL</code> 填上輪派板的網址。</p></div>`;
+    return;
+  }
+  w.dataset.ready = '1';
+  w.innerHTML = `<div class="rot-bar"><b>🩺 初診輪派板</b><span class="hide-m">要編輯請在輪派板裡輸入編輯密碼</span><a href="${esc(ROTATION_URL)}" target="_blank" rel="noopener">在新視窗開啟 ↗</a></div>
+    <iframe src="${esc(ROTATION_URL)}" title="初診輪派板" allow="clipboard-write"></iframe>`;
 }
 
 /* ---------- 閱讀行為追蹤（開啟、停留時間、附件） ---------- */
@@ -1217,7 +1263,7 @@ function showCred(title, email, pw, note){
     <div class="modal-foot"><span class="spacer"></span><button class="btn ghost" id="copyCred">複製帳號密碼</button><button class="btn" id="credDone">完成</button></div>`, () => {
     $('#credDone').onclick = closeModal;
     $('#copyCred').onclick = async () => {
-      const txt = `新竹初日內部電子佈告欄\n網址：${location.href.split('#')[0]}\n帳號：${email}\n密碼：${pw}\n第一次登入後請按右上角名字 →「修改密碼」`;
+      const txt = `${SITE_NAME}\n網址：${location.href.split('#')[0]}\n帳號：${email}\n密碼：${pw}\n第一次登入後請按右上角名字 →「修改密碼」`;
       try { await navigator.clipboard.writeText(txt); toast('已複製，可以直接貼給同仁'); } catch { toast('無法自動複製，請手動選取'); }
     };
   });
@@ -1281,7 +1327,11 @@ async function renderStaff(){
 const plainRow = c => ({ key:c.key, parent:c.parent ?? null, name:c.name, sort:c.sort, kind:c.kind || 'list', sensitive:!!c.sensitive });
 function allRows(){ const r = []; CATS.forEach(g => { r.push(plainRow(g)); g.subs.forEach(s => r.push(plainRow(s))); }); return r; }
 async function reloadCats(){ buildCats(await api.categories()); render(); }
-async function catOp(fn, okMsg){ try { await fn(); if(okMsg) toast(okMsg); await reloadCats(); } catch(e){ toast(e.message); } }
+async function catOp(fn, okMsg){
+  try { await fn(); if(okMsg) toast(okMsg); }
+  catch(e){ toast(/foreign key/i.test(e.message) ? '儲存失敗：找不到上層群組，畫面已重新載入，請再試一次' : '儲存失敗：' + e.message); }
+  try { await reloadCats(); } catch(e){ toast('無法讀取分類：' + e.message); }   // 不論成功失敗都以資料庫為準，避免畫面與實際不一致
+}
 
 function renderCats(){
   if(!isAdmin()){ st.view = {type:'home'}; return render(); }
